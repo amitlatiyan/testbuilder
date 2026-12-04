@@ -59,7 +59,7 @@ function runChecks(html){
   const events={},location={hash:''},history={pushState(state,title,hash){location.hash=hash;}};
   const window={SpeechRecognition:Recognition,scrollTo(){},addEventListener(type,fn){events[type]=fn;},print(){}};
   const expose=source+`
-return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPrompt,sample,makePrompt,showPage,preparePrint,clearPrint,ALL_QUESTIONS,careerPeriod,getVerificationReviews,splitAtNaturalPauses,
+return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPrompt,sample,makePrompt,showPage,preparePrint,clearPrint,ALL_QUESTIONS,careerPeriod,getVerificationReviews,splitAtNaturalPauses,buildInterview,
  get state(){return {interview,notes,statuses,focus:[...focus],focusCustomized,readerMode,activeCategory,categoryTabsVisible};},
  setDuration(value){duration=value;}};`;
   const app=new Function('document','window','navigator','history','location','confirm','Event',expose)(document,window,{language:'en-IN'},history,location,approve,class Event{constructor(type){this.type=type;}});
@@ -75,10 +75,15 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   assert(app.parse(example).questions.length===1,'Prompt example');
   assert(app.parse(JSON.stringify(app.sample)).questions.filter(q=>q.follow_up_segments.length).length===2,'Sample follows contract');
  });
- check('30/60-minute samples and building switch to Overview',()=>{
-  for(const duration of [30,60]){app.setDuration(duration);$('sample').click();const data=app.parse($('jsonInput').value);assert(data.duration_minutes===duration,'Duration');assert(data.questions.filter(q=>q.follow_up_segments.length).length===2,'Sample follow-up count');}
+ check('45/60/90-minute samples open Overview',()=>{
   assert($('overviewNav').disabled&&$('interviewNav').disabled,'Review and Live disabled before import');
-  $('build').click();assert(document.body.dataset.view==='overview'&&!$('overview').hidden&&$('live').hidden&&$('context').hidden,'Build navigation: '+$('buildMessage').textContent);
+  for(const duration of [45,60,90]){
+   app.setDuration(duration);
+   $('sample').click();
+   assert(app.state.interview.duration_minutes===duration,'Duration');
+   assert(app.state.interview.questions.filter(q=>q.follow_up_segments.length).length===2,'Sample follow-up count');
+  }
+  assert(document.body.dataset.view==='overview'&&!$('overview').hidden&&$('live').hidden&&$('context').hidden,'Build navigation: '+$('buildMessage').textContent);
  });
  check('Legacy follow-up counts warn and malformed arrays are rejected',()=>{
   for(const count of [0,1,2,3]){const obj=clone(app.sample);obj.questions.forEach((q,i)=>q.follow_up_segments=i<count?['A relevant incident happens.','What would you do?']:[]);const parsed=app.parse(JSON.stringify(obj));assert(parsed.import_warnings.some(w=>w.includes('follow-ups'))===(count===0||count===3),'Follow-up warning for '+count);}
@@ -125,21 +130,20 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   $('jd').value='Job Title: Backend Engineer\nBuild Python and FastAPI services.';
   $('jd').dispatchEvent({type:'input'});
   assert($('jdRole').textContent==='Backend Engineer'&&$('role').value==='','Role suggestion must stay optional');
-  const skills=$('jdSkills').querySelectorAll('button');
-  assert(skills.map(button=>button.textContent).join(' · ')==='Python · FastAPI','Technical keywords shown');
   assert(fresh.app.state.focus.includes('API design'),'Relevant JD focus selected');
   $('clearFocus').click();
   $('jd').value+=' Use distributed architecture.';
   $('jd').dispatchEvent({type:'input'});
   assert(!fresh.app.state.focus.length&&fresh.app.state.focusCustomized,'Cleared focus persists after JD edits');
-  const chip=$('noteChips').querySelector('button');
-  $('noteChips').dispatchEvent({type:'click',target:chip});
-  assert($('specialNotes').value==='More theoretical questions.'&&chip.getAttribute('aria-pressed')==='true','Quick note added and selected');
-  const fastApi=$('jdSkills').querySelectorAll('button')[1];
-  $('jdSkills').dispatchEvent({type:'click',target:fastApi});
-  assert(fresh.app.makePrompt().includes('Include a practical question about FastAPI.'),'JD chip reaches the prompt');
-  $('noteChips').dispatchEvent({type:'click',target:chip});
-  assert($('specialNotes').value==='Include a practical question about FastAPI.'&&chip.getAttribute('aria-pressed')==='false','Toggling one instruction preserves the other');
+  const gcp=$('preferredTopics').querySelectorAll('button').find(button=>button.dataset.value.includes('GCP'));
+  $('preferredTopics').dispatchEvent({type:'click',target:gcp});
+  const pro=$('difficulty').querySelectorAll('button').find(button=>button.dataset.value==='Pro');
+  $('difficulty').dispatchEvent({type:'click',target:pro});
+  assert(gcp.getAttribute('aria-pressed')==='true'&&fresh.app.makePrompt().includes('Difficulty: Pro'),'Temporary preferences reach prompt');
+  assert(fresh.app.makePrompt().includes('If GCP is not evidenced in the resume, ask no GCP questions.'),'Resume evidence gate');
+  const jd='  Senior Backend Engineer\r\nBuild APIs.  ';
+  $('jd').dispatchEvent({type:'paste',clipboardData:{getData:()=>jd}});
+  assert(fresh.app.makePrompt().includes(jd),'Pasted JD remains verbatim');
   let prevented=false;
   $('resumeDrop').dispatchEvent({type:'drop',dataTransfer:{files:[{name:'resume.doc',size:120,type:'application/msword'}]},preventDefault(){prevented=true;}});
   assert(prevented&&$('resumeHint').textContent.includes('Legacy DOC'),'Legacy file fallback is disclosed');
@@ -147,12 +151,10 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   $('resumeText').value='Manually corrected resume';
   $('resumeText').dispatchEvent({type:'input'});
   assert(fresh.app.makePrompt().includes('Manually corrected resume')&&$('attachmentWarning').hidden,'Manual text overrides fallback');
-  $('sample').click();
-  $('validateJson').click();
-  assert(!$('jsonChecks').hidden&&$('buildMessage').textContent==='Valid interview JSON.','Sample JSON validation');
-  $('jsonInput').value='{';
-  $('validateJson').click();
-  assert($('jsonChecks').hidden&&$('buildMessage').textContent.includes('Invalid interview JSON'),'Invalid JSON feedback');
+  $('jsonInput').dispatchEvent({type:'paste',clipboardData:{getData:()=>JSON.stringify(fresh.app.sample)}});
+  assert(fresh.document.body.dataset.view==='overview','Paste imports directly');
+  $('jsonInput').dispatchEvent({type:'paste',clipboardData:{getData:()=>'{'}});
+  assert($('buildMessage').textContent.includes('Invalid JSON'),'Invalid JSON feedback');
  });
  check('Builder navigation preserves notes, progress and reader settings',()=>{
   $('interviewNav').click();
@@ -191,17 +193,15 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
  check('Failed and canceled replacement imports preserve reviewed claims',()=>{
   const fresh=environment(undefined,()=>false),get=fresh.$;
   get('sample').click();
-  get('build').click();
   const original=fresh.app.state.interview;
   const claim=get('claimReview').querySelector('.claim-card');
   const review=claim.querySelector('select');
   review.value='Clarified';
   review.dispatchEvent({type:'change'});
   get('jsonInput').value='{';
-  get('build').click();
+  fresh.app.buildInterview();
   assert(fresh.app.state.interview===original&&/Invalid JSON/.test(get('buildMessage').textContent),'Invalid replacement overwrote state');
   get('legacySample').click();
-  get('build').click();
   assert(fresh.app.state.interview===original&&fresh.app.getVerificationReviews()[0].status==='Clarified','Canceled replacement overwrote state');
  });
  check('Print includes all questions and keeps session state private',()=>{
@@ -237,7 +237,7 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   const live=environment(),get=live.$,data=clone(live.app.sample);
   data.questions[0].topic='All';
   get('jsonInput').value=JSON.stringify(data);
-  get('build').click();get('interviewNav').click();
+  live.app.buildInterview();get('interviewNav').click();
   const cards=get('questions').children,category=get('tabs').children.find(tab=>tab.dataset.category==='All');
   assert(cards.length===data.questions.length&&category,'Live categories built');
   category.click();
@@ -255,7 +255,7 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
  });
  check('Live reading mode hides answers and preserves manual assessments',()=>{
   const live=environment(),get=live.$;
-  get('sample').click();get('build').click();get('interviewNav').click();
+  get('sample').click();get('interviewNav').click();
   const card=get('questions').children[0],answer=card.querySelector('.private-answer');
   assert(answer&&!answer.open,'Expected answer visible by default');
   answer.open=true;
@@ -273,7 +273,7 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
  });
  check('Timer starts by choice and clears with the session',()=>{
   const live=environment(),get=live.$;
-  get('sample').click();get('build').click();get('interviewNav').click();
+  get('sample').click();get('interviewNav').click();
   assert(get('timerToggle').textContent==='Start timer'&&get('timerReset').disabled,'Timer started on import');
   try{
    get('timerToggle').click();
