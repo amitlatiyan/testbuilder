@@ -212,6 +212,8 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
 }
 /* Live interview workspace */
 .live-toolbar{position:sticky;top:var(--workspace-nav-height,72px);z-index:2;background:var(--paper,#fff);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.focus-exit-controls{display:none}
+#live.focused-interview .focus-exit-controls{display:flex;justify-content:flex-end;margin-bottom:8px}
 .live-heading h3{overflow-wrap:anywhere}
 .live-metrics{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:8px 20px;margin-block:8px}
 .timer-controls{align-content:flex-start;font-variant-numeric:tabular-nums}
@@ -761,6 +763,9 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
  <div id="empty" class="empty">Import interview JSON in Builder to begin.</div>
  <div id="liveContent" hidden>
   <div class="live-toolbar no-print">
+   <div class="focus-exit-controls">
+    <button class="btn small" id="exitFocusMode" type="button">Exit distraction-free</button>
+   </div>
    <div class="live-metrics live-dashboard">
     <div class="live-progress-summary">
      <div id="liveProgressRing" class="plan-donut" aria-hidden="true"></div>
@@ -3765,6 +3770,7 @@ function selectReadingMode(single,focus=false){
 $('listMode').addEventListener('click',()=>selectReadingMode(false));
 $('readerMode').addEventListener('click',()=>selectReadingMode(true));
 $('focusMode').addEventListener('click',()=>selectReadingMode(true,!distractionFree));
+$('exitFocusMode').addEventListener('click',()=>selectReadingMode(false));
 $('lineMode').addEventListener('click',()=>{lines=!lines;applyView();});
 $('spacingMode').addEventListener('click',()=>{spacedPhrases=!spacedPhrases;applyView();});
 $('monochromeMode').addEventListener('click',()=>{monochrome=!monochrome;applyView();});
