@@ -454,20 +454,169 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
  body[data-print] #overview .profile-pane[hidden]{display:block!important}
  body[data-print] #overview .claim-card[hidden]{display:block!important}
 }
+@media screen{
+ body[data-view=interview] .workspace-header .brand{min-width:0}
+ body[data-view=interview] #workspaceTitle{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ .live-dashboard{padding:8px 12px;background:linear-gradient(115deg,#eeefff,#f2fffc);border:1px solid #c7c6ec;border-radius:12px}
+ .live-progress-summary{display:flex;align-items:center;gap:10px;min-width:0}
+ .live-progress-summary .plan-donut{flex:none;width:60px;margin:0;font-size:14px}
+ .live-dashboard .hint{margin-top:2px}
+ .topic-progress{display:flex;align-items:center;gap:8px;margin:4px 0 7px}
+ .topic-progress .progress{flex:1;min-width:40px;max-width:340px;margin:0}
+ .topic-progress .hint{margin:0;font-size:12px}
+ #liveTools>summary{padding:5px 0;color:#253782}
+ #live .tab{min-height:34px;padding:4px 10px;font-size:13px}
+ #live .tag.reserve-tag{background:#f5e9ff;color:#5c2582;border-color:#c9a4df}
+ @media(max-width:600px){.live-dashboard{gap:6px}.live-progress-summary .plan-donut{width:48px}.live-dashboard .timer-controls{gap:5px}}
+}
+/* Compact career strip */
+@media screen{
+ .career-strip{
+  position:sticky;top:0;z-index:1;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;
+  padding:5px 3px 8px;background:var(--paper);scrollbar-width:thin;
+ }
+ .career-step{
+  flex:1 0 115px;max-width:180px;min-width:0;scroll-snap-align:start;text-align:left;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-top:3px solid #9bb8ea;border-radius:8px;
+  padding:6px 8px;line-height:1.25;
+ }
+ .career-step[aria-pressed=true],.career-step:hover{background:var(--blue-soft);border-color:#4285f4}
+ .career-step:focus-visible{outline-offset:-3px}
+ .career-step :is(strong,span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .career-step strong{font-size:13px}
+ .career-step span{font-size:12px;color:var(--muted);margin-top:2px}
+ .career-selected .timeline-body{padding:8px 11px}
+ .career-selected .evidence-pill{font-size:11px;padding:1px 7px}
+ .career-selected .timeline-body>strong{margin-top:0;font-size:15px}
+ .career-selected .timeline-body p{font-size:14px;margin-top:3px}
+ .career-selected .overview-pills{margin-top:4px}
+ .career-selected .briefing-details{margin-top:4px}
+}
+@media print{
+ .career-strip{display:none!important}
+ #overview .career-selected .timeline-body[hidden]{display:block!important}
+ .career-selected .timeline-body{margin-bottom:6px}
+}
+@media screen{
+ .live-dashboard{position:relative;padding-right:54px}
+ .category-chart{position:absolute;top:7px;right:8px;z-index:3}
+ .category-chart-trigger{width:36px;height:36px;border:1px solid #a7b6e4;border-radius:10px;background:#fff;display:grid;place-items:center;padding:3px}
+ .category-chart-trigger:hover{background:#e4ebff}
+ .category-pie{display:block;width:24px;aspect-ratio:1;border-radius:50%}
+ .category-chart-panel{position:absolute;top:100%;right:0;width:min(310px,calc(100vw - 46px));padding:10px;border:1px solid #a7b6e4;border-radius:12px;background:#fff;color:#15152e;box-shadow:0 8px 20px #15205242}
+ .category-chart-panel>.category-pie{width:76px;margin:6px auto}
+ .category-chart-panel ul{list-style:none;margin:6px 0 0;padding:0;max-height:min(210px,35vh);overflow:auto}
+ .category-chart-panel li button{display:flex;align-items:center;gap:6px;width:100%;min-height:29px;text-align:left;padding:3px 5px;border:0;border-radius:5px;background:#fff;color:#20264d;font-size:13px;overflow-wrap:anywhere}
+ .category-chart-panel li button:hover,.category-chart-panel li button:focus-visible{background:#e7edff}
+ .category-chart-panel li button .plan-swatch{flex:none;margin:0}
+ #readerNav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;margin-top:4px}
+ #readerNav .question-arrow{border:1px solid #a8b9eb;border-radius:8px;background:#eff3ff;color:#243c98;padding:4px 8px;font-size:13px;white-space:nowrap;min-height:34px}
+ #readerNav .question-arrow:hover:not(:disabled){background:#344cb9;color:white}
+ .question-pages{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:3px}
+ .question-page{flex:none;min-width:32px;height:30px;padding:1px 4px;border:1px solid #bac7e7;border-radius:7px;background:#fff;color:#27355f;font-size:12px;font-weight:650}
+ .question-page[data-status=asked]{background:#daf3e5;color:#17613b;border-color:#7eb998}
+ .question-page[data-status=skipped]{background:#fff0d0;color:#754d05;border-color:#dbb166}
+ .question-page[aria-current=step]{box-shadow:0 0 0 2px #4359d0 inset;border-color:#4359d0}
+ #readerCount{grid-column:1/-1;font-size:12px}
+ @media(max-width:410px){#readerNav .question-arrow{padding-inline:5px;font-size:12px}}
+}
+.storage-status{padding:7px 12px;margin:0;background:#fff2ce;color:#603b00;font-size:13px;text-align:center}
+/* Candidate identity toolbar and action descriptions */
+.workspace-identity{display:grid;flex:1 1 250px;min-width:0;gap:2px}
+.workspace-header .workspace-identity strong,.workspace-identity span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-header .workspace-identity strong{font-size:17px}
+.workspace-identity span{font-size:12px;color:var(--muted)}
+.workspace-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.workspace-actions .theme-switch{width:36px;min-width:36px;min-height:36px;padding:0;justify-content:center}
+.workspace-header .top nav{flex-shrink:0}
+[data-action-icon]::before{content:attr(data-action-icon) / "";display:inline-block;margin-inline-end:.35em;font-size:1em;font-weight:700;line-height:1}
+.theme-switch[data-action-icon]::before{margin:0;font-size:19px}
+.print-identity{display:none}
+.overview-header .print-identity{margin-top:3px}
+@media(max-width:850px){.workspace-identity{grid-column:1;grid-row:1}.workspace-actions{grid-column:2;grid-row:1}}
+@media(max-width:410px){
+ .workspace-header .workspace-identity strong{font-size:15px}
+ .workspace-header #reset{padding-inline:7px;font-size:12px;white-space:nowrap}
+ .workspace-header .top nav{gap:3px}
+}
+@media print{.print-identity{display:block}}
+@media screen{
+ body.workspace-dark[data-view]{--ink:#edf2ff;--muted:#cbd8ee;--paper:#162743;--line:#48618b;--blue:#a1bfff;--blue-soft:#263d67;color:var(--ink);background:linear-gradient(135deg,#0b1428,#142b50 70%,#142f39);background-attachment:fixed}
+ .workspace-dark .workspace-header{background:#111d37;color:#edf2ff;border-color:#435c89}
+ .workspace-dark .workspace-header .nav-link{color:#e4ecff}
+ .workspace-dark .workspace-header .nav-link:hover,.workspace-dark .workspace-header .nav-link[aria-current=page]{color:#fff;background:#2a4476;border-color:#6786c1}
+ .workspace-dark .workspace-header :is(#reset,#workspaceTheme){background:#253c66;color:#f1f5ff;border-color:#5776aa}
+ body.workspace-dark[data-view] :is(.intro,.stepper,#context,#curate,#live,.upload,.focus-group,.special-notes,.subpanel,.live-toolbar,.live-dashboard,.question,.qhead,.session-review,.overview-card,.category-chart-panel,.empty){
+  background:var(--paper);color:var(--ink);border-color:var(--line)
+ }
+ body.workspace-dark[data-view] :is(.intro .eyebrow,.intro .sub,.footer,.workspace-identity span){color:#cad9f7}
+ body.workspace-dark[data-view] :is(summary,.nav-link){color:#dbe7ff}
+ body.workspace-dark[data-view] :is(input[type=text],textarea,select,pre){background:#0f1e37;color:#edf2ff;border-color:#48618b}
+ body.workspace-dark[data-view] :is(input,textarea)::placeholder{color:#a2b4d0}
+ body.workspace-dark[data-view] :is(.btn,.pill,.tab,.status,.question-page,.question-arrow){background:#263c65;color:#edf2ff;border-color:#5776aa}
+ body.workspace-dark[data-view] :is(.btn,.pill,.tab,.status,.question-page,.question-arrow):hover{background:#334e80;color:#fff}
+ body.workspace-dark[data-view] :is(.btn.primary,.tab[aria-pressed=true],.pill[aria-pressed=true],.stepper a.active){background:#385caf;color:#fff;border-color:#87a9ee}
+ body.workspace-dark[data-view] :is(.builder-preferences,.compact-entry)>summary{background:#263c65;color:#edf2ff}
+ body.workspace-dark[data-view] .live-dashboard .plan-donut{color:#15152e}
+ body.workspace-dark[data-view] .category-chart-panel li button{background:#182a49;color:#edf2ff}
+ body.workspace-dark[data-view] .category-chart-panel li button:hover{background:#304976}
+ body.workspace-dark[data-view] .category-chart-trigger{background:#263c65;border-color:#5776aa}
+ body.workspace-dark[data-view] .private-answer[open]{background:#1b3a42}
+ body.workspace-dark[data-view] :is(.message,.readiness){color:#cfddf7}
+ body.workspace-dark[data-view] .message.error{color:#ffb4aa}
+}
+@media screen {
+ .live-filter-options{display:grid;gap:6px;margin-top:5px}
+ .live-filter-group{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+ .live-filter-group>.filter-label{font-size:12px;font-weight:700;color:var(--muted);min-width:42px}
+ .live-filter-pill{font-size:12px;font-weight:650;line-height:1.3;padding:5px 9px;min-height:30px;border:1px solid #b9c6e5;border-radius:999px;background:var(--paper);color:var(--ink)}
+ .live-filter-pill:hover,.live-filter-pill[aria-pressed=true]{background:var(--blue-soft);border-color:#7893db}
+ .live-filter-pill[aria-pressed=true]{box-shadow:0 0 0 1px #7893db inset}
+ #resetQuestionFilters{justify-self:start}
+ .live-topic-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px}
+ #liveVerificationTab{border-color:#a89bdb}
+ #liveVerificationTab[aria-pressed=true]{background:#ede5ff;color:#432583;border-color:#8867ce}
+ .live-verification>.overview-card{margin:0}
+}
+/* Executive cards share the same detail panel. */
+.profile-tabs.executive-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.executive-cards .profile-tab{display:grid;text-align:left;gap:3px;min-height:66px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--card-accent,#4285f4);background:var(--paper)}
+.executive-cards .profile-tab:hover,.executive-cards .profile-tab[aria-selected=true]{background:var(--blue-soft);border-color:#a9c7f9;border-left-color:var(--card-accent,#4285f4)}
+.executive-card-title{font-size:13px;line-height:1.18;color:inherit}
+.executive-card-value{font-size:16px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.executive-bar{display:flex;height:4px;min-width:0;border-radius:6px;overflow:hidden;margin-top:2px;background:#d9e1f4}
+.executive-bar span{flex-basis:0}
+.profile-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(156px,28%);gap:8px;align-items:start;padding:8px}
+.profile-detail-grid>.overview-card{margin:0;border:0;box-shadow:none;min-width:0}
+.profile-detail-grid .snapshot-chart{padding:8px 10px}
+.profile-skill-grid,.evidence-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:7px;list-style:none;margin:8px 0 0;padding:0}
+.profile-skill-grid li,.evidence-tiles li{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--card-accent,#4285f4);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.45}
+@media(max-width:650px){
+ .profile-tabs.executive-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .executive-cards .profile-tab{min-height:52px;padding:6px 8px}
+ .executive-card-value{font-size:14px}
+ .profile-detail-grid{grid-template-columns:minmax(0,1fr);gap:4px}
+ .profile-detail-grid .snapshot-chart{grid-row:1}
+}
+@media print{.profile-detail-grid{display:block}.profile-detail-grid .overview-stat{margin:4px 0 10px}}
 </style>
 </head>
 <body data-view="builder">
 <header class="workspace-header no-print">
   <div class="top">
-    <div class="brand"><div class="logo" aria-hidden="true">IB</div><strong>Interview Builder</strong></div>
+    <div class="brand workspace-identity"><strong id="workspaceTitle">Candidate workspace</strong><span id="workspaceDescription" hidden></span></div>
     <nav aria-label="Workspace">
       <button type="button" class="nav-link" data-view="builder" aria-current="page">Builder</button>
       <button type="button" class="nav-link" data-view="overview" id="overviewNav" disabled>Overview</button>
       <button type="button" class="nav-link" data-view="interview" id="interviewNav" disabled>Live Interview</button>
     </nav>
-    <button type="button" class="btn small" id="reset">New interview</button>
+    <div class="workspace-actions">
+      <button type="button" class="btn small theme-switch" id="workspaceTheme" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+      <button type="button" class="btn small" id="reset">New Interview</button>
+    </div>
   </div>
 </header>
+<p class="storage-status no-print" id="storageStatus" role="status" hidden></p>
 <main class="shell">
 <div class="intro"><div><div class="eyebrow">Builder</div><h1>Prepare your interview</h1><p class="sub">Add the candidate context, set your priorities, and curate the questions.</p></div><a class="btn" href="#curate">Import AI response</a></div>
 <div class="stepper"><a href="#context" class="active" data-step="1"><span class="stepno">1</span>Candidate context</a><a href="#curate" data-step="2"><span class="stepno">2</span>Curate with AI</a><a href="#overview" data-step="3" data-view="overview" aria-disabled="true"><span class="stepno">3</span>Review interview</a></div>
@@ -514,11 +663,12 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
   <div class="builder-picker">
     <h3>Duration</h3>
     <div id="duration" class="pillrow" role="group" aria-label="Interview duration">
-      <button type="button" class="pill" aria-pressed="true" data-value="45">45 min</button>
+      <button type="button" class="pill" aria-pressed="false" data-value="45">45 min</button>
       <button type="button" class="pill" aria-pressed="false" data-value="60">60 min</button>
       <button type="button" class="pill" aria-pressed="false" data-value="90">90 min</button>
+      <button type="button" class="pill" aria-pressed="true" data-value="120">120 min</button>
     </div>
-    <span class="hint" id="timeHint">About 40 minutes for questions.</span>
+    <span class="hint" id="timeHint">110 minutes for core questions, plus reserve questions.</span>
     <h3>Difficulty</h3>
     <div id="difficulty" class="pillrow" role="group" aria-label="Interview difficulty">
       <button type="button" class="pill" aria-pressed="false" data-value="Easy">Easy</button>
@@ -605,36 +755,50 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
     </div>
   </div>
 </section>
-<section id="overview" hidden><p id="overviewWarnings" role="status" class="message warning" hidden></p><div id="overviewContent"></div></section>
+<section id="overview" hidden><div id="overviewContent"></div></section>
 <section class="panel" id="live" aria-labelledby="liveHeading" hidden>
  <h2 id="liveHeading" class="sr-only">Live Interview</h2>
  <div id="empty" class="empty">Import interview JSON in Builder to begin.</div>
  <div id="liveContent" hidden>
   <div class="live-toolbar no-print">
-   <div class="row between live-heading">
-    <div><div class="eyebrow">Live interview</div><h3 id="liveTitle"></h3><p class="muted" id="liveSummary"></p></div>
-    <div class="row"><button class="btn small" id="liveOverview" type="button">Overview</button><button class="btn small" id="print" type="button" disabled>Print questions</button></div>
-   </div>
-   <div class="live-metrics">
-    <div>
+   <div class="live-metrics live-dashboard">
+    <div class="live-progress-summary">
+     <div id="liveProgressRing" class="plan-donut" aria-hidden="true"></div>
+     <div>
+     <strong>Question progress</strong>
      <p id="progressLabel" class="muted" role="status"></p>
-     <div class="progress segmented-progress" aria-hidden="true"><span id="progressBar"></span><span id="skippedBar"></span><span id="pendingBar"></span></div>
+     <p id="poolLabel" class="hint"></p>
+     </div>
     </div>
     <div class="row timer-controls">
      <span id="timerDisplay" class="muted">00:00 elapsed</span><span id="timerWarning" class="hint" role="status"></span>
      <button class="btn small" id="timerToggle" type="button">Start timer</button><button class="btn small quiet" id="timerReset" type="button" disabled>Reset timer</button>
     </div>
-   </div>
-   <div class="live-categories">
-    <div id="tabs" class="tabs" role="group" aria-label="Question categories"></div>
-    <div class="row live-filters">
-     <label for="questionStatusFilter" class="sr-only">Question status</label>
-     <select id="questionStatusFilter"><option value="">All statuses</option><option value="pending">Pending</option><option value="asked">Asked</option><option value="skipped">Skipped</option></select>
-     <label for="questionTypeFilter" class="sr-only">Question type</label>
-     <select id="questionTypeFilter"><option value="">All types</option></select>
-     <button id="resetQuestionFilters" class="btn small quiet" type="button">Reset filters</button>
+    <div class="category-chart" id="categoryChart">
+     <button id="categoryChartToggle" class="category-chart-trigger" type="button" aria-label="Planned category breakdown" aria-controls="categoryChartPanel" aria-expanded="false"><span id="categoryPieMini" class="category-pie" aria-hidden="true"></span></button>
+     <section id="categoryChartPanel" class="category-chart-panel" aria-label="Category breakdown" hidden>
+      <strong>Planned categories</strong>
+      <div id="categoryPieLarge" class="category-pie" aria-hidden="true"></div>
+      <ul id="categoryPieLegend"></ul>
+     </section>
     </div>
    </div>
+   <div class="live-categories">
+    <div class="live-topic-strip">
+     <div id="tabs" class="tabs" role="group" aria-label="Question categories"></div>
+     <button id="liveVerificationTab" class="tab" type="button" aria-pressed="false" title="Open resume claim verification questions and shared notes">Verification</button>
+    </div>
+    <div class="topic-progress"><span id="topicProgressLabel" class="hint"></span><div class="progress segmented-progress" aria-hidden="true"><span id="progressBar"></span><span id="skippedBar"></span><span id="pendingBar"></span></div></div>
+    <details id="liveTools"><summary>Filters &amp; reading options</summary>
+    <div class="live-filter-options">
+     <input id="questionStatusFilter" type="hidden">
+     <input id="questionTypeFilter" type="hidden">
+     <input id="questionPoolFilter" type="hidden">
+     <div id="questionStatusPills" class="live-filter-group" role="group" aria-label="Question status"></div>
+     <div id="questionTypePills" class="live-filter-group" role="group" aria-label="Question type"></div>
+     <div id="questionPoolPills" class="live-filter-group" role="group" aria-label="Question pool"></div>
+     <button id="resetQuestionFilters" class="btn small quiet" type="button" title="Show all questions and clear the selected filters">Reset filters</button>
+    </div>
    <div class="row reader-controls">
     <button class="btn small" id="listMode" type="button" aria-pressed="true">List</button>
     <button class="btn small" id="readerMode" type="button" aria-pressed="false">Single question</button>
@@ -651,10 +815,18 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
     <button class="btn small" id="fullscreenMode" type="button" hidden>Enter fullscreen</button>
     <button class="btn small quiet" id="hideAnswers" type="button">Hide all answers</button>
    </div>
-   <div id="readerNav" class="row between" hidden><button class="btn small" id="prevQ" type="button">← Previous</button><span class="muted" id="readerCount" role="status"></span><button class="btn small" id="nextQ" type="button">Next →</button></div>
+    </details>
+   </div>
+   <div id="readerNav" hidden>
+    <button class="question-arrow" id="prevQ" type="button" aria-label="Previous question">‹ Previous</button>
+    <div class="question-pages" id="questionPages" role="group" aria-label="Questions in selected category"></div>
+    <button class="question-arrow" id="nextQ" type="button" aria-label="Next question">Next ›</button>
+    <span class="muted" id="readerCount" role="status"></span>
+   </div>
   </div>
   <p id="noMatchingQuestions" class="empty" role="status" hidden>No questions match. Reset filters to show all questions.</p>
   <div id="questions"></div>
+  <section id="liveVerification" class="live-verification" aria-label="Claim verification" hidden></section>
   <section id="sessionReview" class="session-review">
    <h3>Session summary</h3>
    <div id="sessionSummary"></div>
@@ -665,20 +837,21 @@ body{background:#edf1f6;font-family:system-ui,"Segoe UI",sans-serif}
     <button class="btn small" id="downloadNotes" type="button">Download notes .txt</button>
     <button class="btn small" id="exportSession" type="button">Export session JSON</button>
     <button class="btn small" id="printInterviewReport" type="button">Print interview report</button>
+    <button class="btn small" id="print" type="button" disabled>Print questions</button>
    </div>
    <div class="message" id="notesMessage" role="status"></div>
   </section>
  </div>
 </section>
 <section id="printQuestions" hidden aria-label="Printable interview questions"></section>
-<div class="footer">Single-file workspace · No backend or API key. TXT/DOCX extraction is offline; automatic PDF/OCR extraction downloads third-party browser code. Extracted resume text is included in the prompt. No persistent storage.</div>
+<div class="footer">Drafts and interview progress are saved in this browser. New interview clears the saved session. PDF/OCR downloads extraction libraries.</div>
 </main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 let activeCategory="All", readerMode=false, readerIndex=0, fontSize=23, lines=false, extractionPending=false, categoryTabsVisible=true;
-const questionReserve={30:3,45:5,60:5,90:7};
-let duration=45,difficulty="Medium",preferredTopics=new Set(), focus=new Set(), resumeFile=null, uploadedText='', resumeReadVersion=0, interview=null, notes=[], statuses=[];
+const questionReserve={30:3,45:5,60:5,90:7,120:10};
+let duration=120,difficulty="Medium",preferredTopics=new Set(), focus=new Set(), resumeFile=null, uploadedText='', resumeReadVersion=0, interview=null, notes=[], statuses=[];
 let pastedJd=null;
 let focusCustomized=false, importedInterview=null;
 let cancelDictation=()=>{};
@@ -1077,11 +1250,14 @@ Generate a concise Hinglish briefing in Roman script that helps the interviewer 
 The candidate_briefing object must contain:
 
 - english_summary
+- documented_skills
 - career_timeline
 - claimed_items
 - claims_to_verify
 
 Use claimed_items for a compact bullet list of material claims the candidate actually makes about experience, technical skills, ownership, responsibilities, and results. Each item is a single plain-text string with the candidate's stated claim and its resume section or project, when available. Include material claims even when they need no follow-up. Do not treat claims as verified or add JD-only skills. Use an empty array when no claims are available.
+
+Use documented_skills for up to ten key technologies or technical domains explicitly mentioned in the resume. Use short plain-text names. Include no skill levels, guessed technologies, or JD-only requirements. Use an empty array if the resume provides no skills.
 
 For claims_to_verify, use HIGH for claims needing close verification, MEDIUM for claims needing clarification, and LOW for claims that need a quick confirmation. These levels describe the verification needed based on the evidence, without drawing conclusions about the candidate's honesty.
 
@@ -1114,7 +1290,7 @@ Place undated entries after dated entries.
 
 Do not invent project dates, ownership, team size, metrics, business outcomes, or responsibilities.
 
-If no resume is supplied, explain this limitation in english_summary and return empty career_timeline, claimed_items, and claims_to_verify arrays.
+If no resume is supplied, explain this limitation in english_summary and return empty documented_skills, career_timeline, claimed_items, and claims_to_verify arrays.
 
 ## 6. PROFILE COMPATIBILITY ASSESSMENT
 
@@ -1246,16 +1422,21 @@ General guidelines:
 - 45-minute interview: approximately 8–11 main questions.
 - 60-minute interview: approximately 10–14 main questions.
 - 90-minute interview: approximately 15–20 main questions.
+- 120-minute interview: approximately 22–28 core questions.
 
 These are guidelines, not mandatory quotas.
 
-Use fewer questions when coding, detailed project discussions, architecture design, or complex scenarios require additional time.
+Allow time for coding, detailed project discussions, architecture design, and complex scenarios. Provide a question pool designed for a two-hour session, even when the selected live slot is shorter. The panel will choose and skip questions.
 
 Reserve:
 
-- Reserve 5 minutes in a 45- or 60-minute interview, and 7 minutes in a 90-minute interview, for introduction and wrap-up.
+- Reserve 5 minutes in a 45- or 60-minute interview, 7 minutes in a 90-minute interview, and 10 minutes in a 120-minute interview for introduction and wrap-up.
 
-The total estimated_minutes across all main questions must not exceed the available interview time after this reservation.
+Put the recommended core questions first and set core_question_count to their count. Fit the total estimated_minutes of those core questions within the selected live slot after the reservation above.
+
+Append distinct reserve questions after the core. In **each core topic**, add at least ceil(core questions in that topic × 0.30) reserve questions. Provide additional relevant reserve questions as needed to make the full pool suitable for two hours, targeting at least 110 estimated question minutes across the entire pool. Extra questions must offer meaningful alternatives and remain grounded in the candidate's resume. Reserve questions do not count against the core time budget. Use the same topic label for core and reserve questions within each topic.
+
+Prefer several substantial questions per topic. When the resume supports that depth, use at least two different core questions in each selected topic and then add the required reserve choices. Keep the number of topics small enough to give each one meaningful coverage.
 
 Every estimated_minutes value must account for the candidate's answer, the interviewer discussion, and any associated follow-up question.
 
@@ -1489,10 +1670,12 @@ Use the following structure:
 {
   "candidate_name": "Name from resume, or Candidate if unavailable",
   "role": "Hiring role",
-  "duration_minutes": 45,
+  "duration_minutes": 120,
+  "core_question_count": 1,
   "summary": "Short evidence-based summary of relevant experience and interview focus",
   "candidate_briefing": {
     "english_summary": "Candidate ne backend APIs par kaam kiya hai. Resume mein production scale aur individual ownership clear nahi hai.",
+    "documented_skills": ["Backend APIs"],
     "career_timeline": [
       {
         "period": "Employment or project dates",
@@ -1547,9 +1730,11 @@ The example values are illustrative. Generate actual values based on the supplie
 - candidate_name must be a string.
 - role must be a string.
 - duration_minutes must match the requested duration.
+- core_question_count must be a positive integer smaller than questions.length. The first core_question_count questions are core; all subsequent questions are reserve. The single-question example above illustrates field format only, so generate the full pool with the required reserve ratio.
 - summary must be a string.
-- candidate_briefing must be an object containing exactly the four specified fields.
+- candidate_briefing must be an object containing exactly the five specified fields.
 - english_summary must be a non-empty Roman-script Hinglish string.
+- documented_skills must be an array of plain-text technical skills stated in the resume.
 - career_timeline must be an array of objects containing exactly the four specified string fields.
 - claimed_items must be an array of plain-text resume claims.
 - claims_to_verify must be an array of plain-text strings, not an array of objects.
@@ -1633,6 +1818,8 @@ function updatePreview(){
  ];
  $('promptReadiness').replaceChildren(...readiness.map(line=>element('li','',line)));
  if($('preview').open)$('promptPreview').textContent=makePrompt();
+ updateWorkspaceIdentity();
+ queueSessionSave();
 }
 $('preview').addEventListener('toggle',()=>{if($('preview').open)$('promptPreview').textContent=makePrompt();});
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('warning');el.classList.toggle('error',error);}
@@ -1643,9 +1830,11 @@ function showPage(view,recordHistory=true){
  if(page!=='builder')cancelDictation();
  if(document.body.dataset.view==='interview'&&page!=='interview'){
   hidePrivate();
+  closeCategoryChart();
   exitInterviewFullscreen();
  }
  document.body.dataset.view=page;
+ updateWorkspaceIdentity();
  for(const selector of ['.intro','.stepper','#context','#curate','.footer'])document.querySelector(selector).hidden=page!=='builder';
  $('overview').hidden=page!=='overview';
  $('live').hidden=page!=='interview';
@@ -1657,17 +1846,19 @@ function showPage(view,recordHistory=true){
  }
  if(recordHistory&&location.hash!==`#${page}`)history.pushState({page},'',`#${page}`);
  if(changed){
-  const heading=document.querySelector({builder:'.intro h1',overview:'#overviewContent h1',interview:'#liveTitle'}[page]);
+  const heading=document.querySelector({builder:'.intro h1',overview:'#overviewContent h1',interview:'#workspaceTitle'}[page]);
   if(heading){
    heading.setAttribute('tabindex','-1');
    heading.focus({preventScroll:true});
   }
  }
+ enhanceWorkspaceControls(document);
  window.scrollTo(0,0);
+ queueSessionSave();
 }
 async function copy(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch{}}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.left='-9999px';document.body.append(area);area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}area.remove();return ok;}
 function updateTimeHint(){
- $('timeHint').textContent=`About ${duration-questionReserve[duration]} minutes for questions. AI chooses the count.`;
+ $('timeHint').textContent=`${duration-questionReserve[duration]} minutes for core questions, plus reserves.`;
 }
 $('duration').addEventListener('click',event=>{
  const button=event.target.closest('button[data-value]');
@@ -1827,6 +2018,17 @@ function pending(value){
  $('extract').disabled=value;
  updatePreview();
 }
+function setResumeFileDisplay(file){
+ const suffix=file.name.split('.').pop().toLowerCase();
+ const retry=suffix==='pdf'||file.type==='application/pdf'||file.type.startsWith('image/')||/^(png|jpe?g|webp|bmp|tiff?|gif|heic|heif|avif)$/.test(suffix);
+ const size=file.size<1024?`${file.size} B`:file.size<1024*1024?`${Math.round(file.size/1024)} KB`:`${(file.size/(1024*1024)).toFixed(1)} MB`;
+ $('fileName').textContent=file.name;
+ $('resumeFileMeta').textContent=size+' · '+(file.type||suffix.toUpperCase());
+ $('fileLabel').textContent='Replace file';
+ $('resumeActions').hidden=false;
+ $('attachmentOption').hidden=false;
+ $('extract').hidden=!retry;
+}
 async function loadResume(file){
  const suffix=file.name.split('.').pop().toLowerCase();
  const isPdf=suffix==='pdf'||file.type==='application/pdf';
@@ -1843,17 +2045,12 @@ async function loadResume(file){
  resumeFile=file;
  uploadedText='';
  $('attachmentOnly').checked=false;
- $('attachmentOption').hidden=false;
- $('fileName').textContent=file.name;
- const size=file.size<1024?`${file.size} B`:file.size<1024*1024?`${Math.round(file.size/1024)} KB`:`${(file.size/(1024*1024)).toFixed(1)} MB`;
- $('resumeFileMeta').textContent=size+' · '+(file.type||suffix.toUpperCase());
- $('fileLabel').textContent='Replace file';
- $('resumeActions').hidden=false;
+ setResumeFileDisplay(file);
  $('extractedDetails').hidden=true;
  $('extractedDetails').open=false;
  $('extractedReview').value='';
- $('extract').hidden=!(isPdf||isImage);
  pending(false);
+ saveLocalSession();
  if(suffix==='txt'||suffix==='docx'){
   pending(true);
   $('resumeHint').textContent='Extracting text locally…';
@@ -1973,11 +2170,41 @@ $('extract').addEventListener('click',extractResume);
 function hasInput(){
  return Boolean($('role').value.trim()||$('jd').value.trim()||resumeFile||$('resumeText').value.trim());
 }
+let clipboardTrip=null;
+function markClipboardDeparture(){
+ if(clipboardTrip)clipboardTrip.away=true;
+}
+async function importClipboardOnReturn(){
+ const trip=clipboardTrip;
+ if(!trip?.away||document.body.dataset.view!=='builder'||document.hidden||
+  (typeof document.hasFocus==='function'&&!document.hasFocus()))return;
+ trip.away=false;
+ const version=inputReadVersion.jsonInput;
+ try{
+  const text=await navigator.clipboard.readText();
+  if(clipboardTrip!==trip||trip.away||version!==inputReadVersion.jsonInput||
+   document.body.dataset.view!=='builder'||document.hidden)return;
+  const raw=readInterviewJSON(text),data=normalizeInterview(raw);
+  if(JSON.stringify(raw)===JSON.stringify(importedInterview))return;
+  clipboardTrip=null;
+  replaceTextInput('jsonInput',text);
+  commitInterview(raw,data);
+ }catch{
+  // A browser can block background clipboard reads. Paste JSON remains available.
+ }
+}
+window.addEventListener('blur',markClipboardDeparture);
+window.addEventListener('focus',importClipboardOnReturn);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)markClipboardDeparture();
+ else importClipboardOnReturn();
+});
 $('copyPrompt').addEventListener('click',async()=>{
  if($('copyPrompt').disabled)return;
  const filename=resumePromptState().attach?resumeFile.name:'';
  if(await copy(makePrompt())){
-  message('copyMessage',filename?`Prompt copied. Attach ${filename} in your AI chat.`:'Prompt copied. Paste it into your preferred AI tool.');
+  clipboardTrip={away:false};
+  message('copyMessage',filename?`Prompt copied. Attach ${filename} in your AI chat, then copy the JSON reply before returning.`:'Prompt copied. Copy the JSON reply before returning to import it.');
   step(2);
  }else{
   $('promptPreview').textContent=makePrompt();
@@ -1994,10 +2221,23 @@ function importWarnings(data){
  const warnings=[...(data.import_warnings||[])];
  if(data.duration_minutes!==duration)warnings.push(`Imported duration is ${data.duration_minutes} minutes. Builder selection is ${duration} minutes.`);
  const estimates=data.questions.map(question=>question.estimated_minutes);
- const total=estimates.reduce((sum,time)=>sum+time,0);
+ const core=data.core_question_count??data.questions.length;
+ const total=estimates.slice(0,core).reduce((sum,time)=>sum+time,0);
  const limit=data.duration_minutes-questionReserve[data.duration_minutes];
  if(estimates.some(time=>!time))warnings.push('Some questions have no time estimate.');
- if(total>limit)warnings.push(`Estimated question time is ${total} minutes. The available question budget is ${limit} minutes.`);
+ if(total>limit)warnings.push(`Estimated core question time is ${total} minutes. The available core budget is ${limit} minutes.`);
+ if(data.core_question_count!==null){
+  const topics=new Map();
+  data.questions.forEach(({topic},index)=>{
+   const counts=topics.get(topic)||[0,0];
+   counts[Number(index>=core)]++;
+   topics.set(topic,counts);
+  });
+  const short=[...topics].filter(([,counts])=>counts[1]<Math.ceil(counts[0]*.3)).map(([topic])=>topic);
+  if(short.length)warnings.push('Reserve coverage is below 30% in '+short.join(', ')+'.');
+  const poolMinutes=estimates.reduce((sum,time)=>sum+time,0);
+  if(poolMinutes<110)warnings.push('The question pool has '+poolMinutes+' estimated minutes. The two-hour target is 110 question minutes.');
+ }
  return warnings;
 }
 $('jsonInput').addEventListener('input',()=>refreshTextInput('jsonInput'));
@@ -2013,6 +2253,7 @@ $('jsonInput').addEventListener('keydown',event=>{
  }
 });
 $('pasteJson').addEventListener('click',async()=>{
+ clipboardTrip=null;
  if(await pasteInto('jsonInput','buildMessage','jsonFallback'))buildInterview();
 });
 $('chooseJson').addEventListener('click',()=>$('jsonFile').click());
@@ -2029,6 +2270,7 @@ function importJson(text){
  buildInterview();
 }
 function resetBuilderInputs(){
+ clipboardTrip=null;
  pastedJd=null;
  inputReadVersion.jsonInput++;
  $('manualResume').open=false;
@@ -2157,6 +2399,7 @@ const sample={
   ],
   "candidate_briefing": {
     "english_summary": "Yeh fictional sample hai. Candidate ne 2022–2024 mein backend API aur retrieval workflow par kaam kiya. Resume mein 10,000 records ka mention hai, lekin kis component ki individual ownership thi, yeh clear nahi hai.",
+    "documented_skills": ["Backend APIs", "Database integrations", "Data ingestion", "Search retrieval"],
     "career_timeline": [
       {"period":"2018–2021","role_or_project":"Backend Developer","contribution":"Built API endpoints and database integrations.","scale_or_outcome":"Not stated in resume"},
       {"period":"2020–2022","role_or_project":"Parallel data migration project","contribution":"Maintained the ingestion workflow during the migration.","scale_or_outcome":"Fictional portfolio lists two different pilot completion dates."},
@@ -2165,7 +2408,7 @@ const sample={
     ],
     "claimed_items": [
       "Backend Engineer: Built an API and retrieval workflow covering 10,000 records.",
-      "Migration project: Maintained the ingestion workflow during the pilot.",
+      "Migration project: Maintained the ingestion workflow. The fictional resume gives both 2020 and 2022 as the pilot completion date.",
       "Prototype: Evaluated search retrieval quality."
     ],
     "claims_to_verify": [
@@ -2242,10 +2485,14 @@ function normalizeInterview(obj){
  if(followUps<1||followUps>2)import_warnings.push(`Legacy import: ${followUps} follow-ups found. New interviews should contain one or two.`);
  if(obj.overview_metadata!=null)import_warnings.push('Optional overview metadata was ignored. The base interview was imported.');
  const requested=typeof obj.duration_minutes==='number'||typeof obj.duration_minutes==='string'?Number(obj.duration_minutes):NaN;
+ const coreCount=obj.core_question_count;
+ const hasCoreCount=Number.isInteger(coreCount)&&coreCount>0&&coreCount<=questions.length;
+ if(coreCount!=null&&!hasCoreCount)import_warnings.push('Core question count was invalid. The full question pool was imported.');
  if(!Object.hasOwn(questionReserve,requested))import_warnings.push(`Interview duration was missing or unsupported. Using the selected ${duration} minutes.`);
  return {
   candidate_name:str(obj.candidate_name)||'Candidate',role:str(obj.role)||$('role').value.trim()||'Interview',
   duration_minutes:Object.hasOwn(questionReserve,requested)?requested:duration,summary:str(obj.summary),
+  core_question_count:hasCoreCount?coreCount:null,
   candidate_briefing:parseCandidateBriefing(obj.candidate_briefing),
   profile_compatibility:parseCompatibility(obj.profile_compatibility),questions,import_warnings
  };
@@ -2262,7 +2509,7 @@ function parseCompatibility(value){
  return {score:supported?(score??null):null,evidence_status:value.evidence_status??'insufficient',summary:supported?str(value.summary):'Not rated: sufficient resume and JD evidence was not provided in the JSON. '+(str(value.summary)||'Regenerate using the updated prompt.'),strengths:strings(value.strengths),gaps:strings(value.gaps)};
 }
 function parseCandidateBriefing(value){
- if(value==null)return {english_summary:'Candidate briefing not provided in this older JSON. Regenerate with the updated prompt to include resume evidence.',career_timeline:[],claimed_items:null,claims_to_verify:[],not_provided:true};
+ if(value==null)return {english_summary:'Candidate briefing not provided in this older JSON. Regenerate with the updated prompt to include resume evidence.',documented_skills:[],career_timeline:[],claimed_items:null,claims_to_verify:[],not_provided:true};
  if(typeof value!=='object'||Array.isArray(value))throw Error('candidate_briefing must be an object.');
  if(!str(value.english_summary)||!Array.isArray(value.career_timeline)||!Array.isArray(value.claims_to_verify)||value.claims_to_verify.some(x=>typeof x!=='string'))throw Error('candidate_briefing requires english_summary (non-empty text), career_timeline (array), and claims_to_verify (array of text probes).');
  const career_timeline=value.career_timeline.map((entry,index)=>{
@@ -2274,7 +2521,8 @@ function parseCandidateBriefing(value){
  const year=entry=>Number(entry.period.match(/\b(?:19|20)\d{2}\b/)?.[0]||Infinity);
  career_timeline.sort((a,b)=>year(a)-year(b));
  if(value.claimed_items!=null&&(!Array.isArray(value.claimed_items)||value.claimed_items.some(item=>typeof item!=='string')))throw Error('candidate_briefing.claimed_items must be an array of plain-text claims.');
- return {english_summary:str(value.english_summary),career_timeline,claimed_items:value.claimed_items==null?null:strings(value.claimed_items),claims_to_verify:strings(value.claims_to_verify)};
+ if(value.documented_skills!=null&&(!Array.isArray(value.documented_skills)||value.documented_skills.some(item=>typeof item!=='string')))throw Error('candidate_briefing.documented_skills must be an array of plain-text skill names.');
+ return {english_summary:str(value.english_summary),documented_skills:strings(value.documented_skills),career_timeline,claimed_items:value.claimed_items==null?null:strings(value.claimed_items),claims_to_verify:strings(value.claims_to_verify)};
 }
 const verificationClasses={
  'CLEAR CONTRADICTION':['contradiction','Clear contradiction'],
@@ -2311,34 +2559,156 @@ const verificationLevels={
 };
 function verificationLevel(priority){return verificationLevels[priority]||verificationLevels.unranked;}
 let overviewDark=false;
-function renderOverview(){
+function setOverviewTheme(dark){
+ overviewDark=Boolean(dark);
+ document.body.classList.toggle('workspace-dark',overviewDark);
+ $('overview').classList.toggle('overview-dark',overviewDark);
+ const button=$('workspaceTheme');
+ const label=overviewDark?'Switch to light theme':'Switch to dark theme';
+ button.setAttribute('aria-label',label);
+ button.setAttribute('title',label);
+ button.setAttribute('data-action-icon',overviewDark?'☀':'☾');
+}
+function updateWorkspaceIdentity(){
+ const title=$('workspaceTitle'),description=$('workspaceDescription');
+ title.textContent=interview?.candidate_name||'Candidate workspace';
+ title.setAttribute('title',interview?'Candidate: '+interview.candidate_name:'Prepare or import an interview');
+ const summary=interview&&!interview.candidate_briefing.not_provided?interview.candidate_briefing.english_summary:'';
+ const role=interview?.role||$('role').value.trim();
+ const context=[role,summary].filter(Boolean).join(' · ');
+ description.textContent=context;
+ description.setAttribute('title',context);
+ description.hidden=!context;
+}
+const actionDescriptions={
+ reset:['＋','Start a new interview and clear the saved workspace'],
+ fileLabel:['↑','Choose a resume file from this device'],
+ saveOriginal:['↓','Download the original resume file'],
+ extract:['↻','Retry extracting text from the resume'],
+ clearFile:['×','Remove the attached resume'],
+ jdRole:['↗','Use the detected job title as the hiring role'],
+ pasteJd:['▤','Paste the job description from the clipboard'],
+ clearJd:['×','Clear the job description'],
+ resetFocus:['↻','Select question focus areas suggested by the job description'],
+ clearFocus:['×','Clear all selected question focus areas'],
+ continueCuration:['↗','Continue to prompt generation and JSON import'],
+ copyPrompt:['▤','Copy the generated interview prompt for your AI tool'],
+ savePrompt:['↓','Download the generated prompt as a text file'],
+ pasteJson:['▤','Paste and import the AI JSON response from the clipboard'],
+ chooseJson:['↑','Import an interview JSON file from this device'],
+ sample:['◇','Load a fictional example interview'],
+ legacySample:['◇','Try an example using the older interview JSON format'],
+ clearJson:['×','Clear the JSON import field'],
+ timerToggle:['◷','Start or pause the session timer'],
+ timerReset:['↻','Reset elapsed interview time'],
+ categoryChartToggle:['','Show planned categories and the number of questions asked'],
+ resetQuestionFilters:['↻','Show all categories and clear the question filters'],
+ listMode:['☷','Show the selected questions in a list'],
+ readerMode:['▣','Show one question at a time'],
+ focusMode:['◎','Toggle distraction-free reading'],
+ fontDown:['','Make question text smaller'],
+ fontUp:['','Make question text larger'],
+ lineMode:['↵','Put each spoken phrase on its own line'],
+ spacingMode:['↕','Toggle extra spacing between spoken phrases'],
+ monochromeMode:['◐','Toggle single-color spoken text'],
+ fullscreenMode:['⛶','Enter or leave fullscreen reading'],
+ hideAnswers:['⊘','Hide every revealed expected answer'],
+ prevQ:['','Go to the previous question in this category'],
+ nextQ:['','Go to the next question in this category'],
+ copyNotes:['▤','Copy interview notes and progress to the clipboard'],
+ downloadNotes:['↓','Download the interview notes as a text file'],
+ exportSession:['↓','Export the complete interview session as JSON'],
+ printInterviewReport:['▧','Open the print dialog for the interview report'],
+ print:['▧','Open the print dialog for the interview questions'],
+ speakNotes:['◉','Start or stop dictating the interviewer notes'],
+ questionStatusFilter:['','Choose which question statuses to show'],
+ questionTypeFilter:['','Choose which question types to show'],
+ questionPoolFilter:['','Show core questions or reserve questions'],
+ attachmentOnly:['','Attach the original resume to the AI request instead of including extracted text']
+};
+const workspaceActions={
+ builder:['▤','Open the Builder to prepare or import an interview'],
+ overview:['◫','Open the candidate profile and claim review'],
+ interview:['▶','Open the live questions and interview progress']
+};
+function decorateWorkspaceControl(control){
+ if(control.id==='workspaceTheme')return;
+ const label=(control.getAttribute('aria-label')||control.textContent||'').trim();
+ const value=control.dataset.value;
+ const pressGroup=control.closest?.('#duration,#difficulty,#preferredTopics,#focus')?.id;
+ const nav=control.dataset.view;
+ let action=actionDescriptions[control.id]||(nav&&workspaceActions[nav]);
+ if(!action&&value){
+  if(pressGroup==='duration')action=['','Set the interview length to '+value+' minutes'];
+  else if(pressGroup==='difficulty')action=['','Set question difficulty to '+value];
+  else action=['','Toggle '+value+' as a question preference'];
+ }
+ if(!action&&control.dataset.category)action=['','Show questions about '+control.dataset.category];
+ if(!action&&control.classList.contains('profile-tab'))action=['','Show '+label+' in the candidate profile'];
+ if(!action&&control.classList.contains('career-step'))action=['','Show the resume details for this career entry'];
+ if(!action&&control.classList.contains('question-page'))action=['','Jump to '+label.toLowerCase()];
+ if(!action&&control.classList.contains('status')){
+  action=control.classList.contains('skip')?['↷','Mark this question as skipped, or undo the skip']:['✓','Mark this question as asked, or undo the mark'];
+ }
+ if(!action&&control.classList.contains('answer-hide'))action=['⊘','Collapse this expected answer'];
+ if(!action&&control.classList.contains('category-toggle'))action=['☷','Show or hide the category pills'];
+ if(!action&&label==='Copy summary')action=['▤','Copy the candidate summary to the clipboard'];
+ if(!action&&label==='Print profile')action=['▧','Open the print dialog for the candidate profile'];
+ if(!action&&label==='Import AI response')action=['↗','Jump to the AI response import controls'];
+ if(!action&&label==='All questions')action=['','Show all planned questions'];
+ if(!action&&control.tagName==='SUMMARY'&&label)action=['','Expand or collapse '+label.toLowerCase()];
+ if(!action&&control.tagName==='SELECT')action=['',label?'Choose '+label.toLowerCase():'Choose a review option'];
+ if(action){
+  if(action[0])control.setAttribute('data-action-icon',action[0]);
+  control.setAttribute('title',action[1]);
+ }else if(label&&!control.getAttribute('title'))control.setAttribute('title',label);
+}
+const workspaceControlSelector='button, a, summary, select, input[type=checkbox]';
+function enhanceWorkspaceControls(root){
+ if(root.matches?.(workspaceControlSelector))decorateWorkspaceControl(root);
+ for(const control of root.querySelectorAll(workspaceControlSelector))decorateWorkspaceControl(control);
+}
+function setupWorkspaceControls(){
+ enhanceWorkspaceControls(document);
+ if(typeof MutationObserver!=='function')return;
+ const observer=new MutationObserver(changes=>{
+  for(const change of changes){
+   const control=change.target.closest?.(workspaceControlSelector)||change.target.parentElement?.closest(workspaceControlSelector);
+   if(control)decorateWorkspaceControl(control);
+   for(const node of change.addedNodes)if(node.nodeType===1)enhanceWorkspaceControls(node);
+  }
+ });
+ observer.observe(document.body,{childList:true,characterData:true,subtree:true});
+}
+$('workspaceTheme').addEventListener('click',()=>setOverviewTheme(!overviewDark));
+$('role').addEventListener('input',updateWorkspaceIdentity);
+setOverviewTheme(false);
+let profileTabIndex=0,careerEntryIndex=0;
+let claimFilterLevels={};
+function renderOverview(restoredReviews=[],restoredClaimFilters={}){
  const box=$('overviewContent'),data=interview.candidate_briefing;
- verificationReviews=data.claims_to_verify.map(claim=>({claim,status:verificationStatuses[0],notes:''}));
+ claimFilterLevels={claimReview:restoredClaimFilters.claimReview,liveClaimReview:restoredClaimFilters.liveClaimReview};
+ verificationReviews=data.claims_to_verify.map((claim,index)=>{
+  const restored=restoredReviews[index];
+  return {
+   claim,
+   status:verificationStatuses.includes(restored?.status)?restored.status:verificationStatuses[0],
+   notes:typeof restored?.notes==='string'?restored.notes:''
+  };
+ });
  const header=element('div','overview-header candidate-header');
  const name=element('div');
- name.append(element('div','eyebrow','Candidate profile'),element('h1','',interview.candidate_name),element('p','sub',interview.role));
+ name.append(element('h1','','Candidate profile'),element('p','print-identity',interview.candidate_name+' · '+interview.role));
  const actions=element('div','overview-actions no-print');
- const theme=overviewButton('',()=>setOverviewTheme(!overviewDark),'small');
- function setOverviewTheme(dark){
-  overviewDark=dark;
-  $('overview').classList.toggle('overview-dark',dark);
-  theme.textContent=dark?'Light theme':'Dark theme';
-  theme.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
- }
- setOverviewTheme(overviewDark);
- actions.append(theme,overviewButton('Print profile',()=>printReport('overview'),'small'));
+ actions.append(overviewButton('Print profile',()=>printReport('overview'),'small'));
  header.append(name,actions);
- const workspace=renderProfileWorkspace([
-  ['Summary',renderBriefing()],
-  ['Career timeline',renderCareerTimeline()],
-  ['Resume claims',renderClaimedItems(data)],
-  ['Verification',renderVerification()],
-  ['JD alignment',renderCompatibility()]
- ]);
- box.replaceChildren(header,renderOverviewCharts(data),workspace);
+ const workspace=renderProfileWorkspace(buildProfileCards(data));
+ box.replaceChildren(header,workspace);
+ $('liveVerification').replaceChildren(renderVerification('liveClaimReview'));
+ updateVerificationTab();
 }
 function renderProfileWorkspace(sections){
- const workspace=element('div','profile-workspace'),tablist=element('div','profile-tabs no-print');
+ const workspace=element('div','profile-workspace'),tablist=element('div','profile-tabs executive-cards no-print');
  const stage=element('div','profile-stage');
  tablist.setAttribute('role','tablist');
  tablist.setAttribute('aria-label','Candidate profile sections');
@@ -2347,20 +2717,26 @@ function renderProfileWorkspace(sections){
  function activate(index){
   if(index===active)return;
   active=index;
+  profileTabIndex=index;
   tabs.forEach((tab,i)=>{
    tab.setAttribute('aria-selected',String(i===active));
    tab.setAttribute('tabindex',i===active?'0':'-1');
    panes[i].hidden=i!==active;
   });
   stage.scrollTop=0;
+  queueSessionSave();
  }
- for(const [index,[title,content]] of sections.entries()){
-  const tab=element('button','profile-tab',title);
+ for(const [index,[title,value,accent,content,distribution]] of sections.entries()){
+  const tab=element('button','profile-tab');
+  tab.append(element('span','executive-card-title',title),element('strong','executive-card-value',value));
+  tab.style.setProperty('--card-accent',accent);
+  if(distribution?.some(([,count])=>count>0))tab.append(executiveBar(distribution));
   const pane=element('div','profile-pane');
   tab.id='profileTab'+index;
   pane.id='profilePane'+index;
   tab.type='button';
   tab.setAttribute('role','tab');
+  tab.setAttribute('aria-label',title+' · '+value);
   tab.setAttribute('aria-controls',pane.id);
   pane.setAttribute('role','tabpanel');
   pane.setAttribute('aria-labelledby',tab.id);
@@ -2387,13 +2763,33 @@ function renderProfileWorkspace(sections){
   stage.append(pane);
  }
  workspace.append(tablist,stage);
- activate(0);
+ activate(Math.min(sections.length-1,Math.max(0,profileTabIndex)));
  return workspace;
+}
+function executiveBar(slices){
+ const bar=element('div','executive-bar');
+ bar.setAttribute('aria-hidden','true');
+ for(const [,count,,color] of slices){
+  if(!count)continue;
+  const segment=element('span');
+  segment.style.flexGrow=String(count);
+  segment.style.backgroundColor=color;
+  bar.append(segment);
+ }
+ return bar;
+}
+function profileDetail(content,chart){
+ const layout=element('div','profile-detail-grid');
+ layout.append(content,chart);
+ return layout;
+}
+function listedClaims(data){
+ return data.claimed_items??[...new Set(data.claims_to_verify.map(claim=>parseVerificationClaim(claim).fields?.claim).filter(Boolean))];
 }
 function renderClaimedItems(data){
  const card=overviewCard('What the candidate claims','claimedItems');
  const legacy=data.claimed_items===null;
- const items=legacy?[...new Set(data.claims_to_verify.map(claim=>parseVerificationClaim(claim).fields?.claim).filter(Boolean))]:data.claimed_items;
+ const items=listedClaims(data);
  if(items.length){
   card.append(element('p','overview-source',legacy?'Claims identified in the imported verification records.':'Candidate-reported statements from the supplied resume.'));
   const list=element('ul','profile-claims');
@@ -2436,34 +2832,53 @@ function snapshotChart(title,center,slices,caption=''){
  if(caption)card.append(element('p','muted',caption));
  return card;
 }
-function renderOverviewCharts(briefing){
- const charts=element('div','overview-metrics candidate-metrics'),levels=new Map();
+function buildProfileCards(briefing){
+ const levels=new Map();
  for(const {claim} of verificationReviews){
   const priority=parseVerificationClaim(claim).priority||'unranked';
   levels.set(priority,(levels.get(priority)||0)+1);
  }
  const {score,strengths,gaps}=interview.profile_compatibility;
- const entries=briefing.career_timeline;
- const today=new Date();
+ const entries=briefing.career_timeline,today=new Date();
  const dated=entries.filter(entry=>!careerPeriod(entry.period,today).issue).length;
- charts.append(
-  snapshotChart('Career chronology',String(entries.length),[
-   ['Usable dates',dated,null,'#4285f4'],['Dates unclear',entries.length-dated,null,'#68758b']
-  ],entries.length?entries.length+' resume entries':'No timeline supplied'),
-  snapshotChart('Verification levels',String(verificationReviews.length),
-   Object.keys(verificationLevels).map(priority=>{
-    const [label,color]=verificationLevel(priority);
-    return [label,levels.get(priority)||0,null,color];
-   }),briefing.not_provided?'Analysis unavailable':verificationReviews.length+' points to verify'),
-  snapshotChart('Resume-to-JD alignment',String(score??''),score===null?[]:[
-   ['AI alignment',score,score+' / 100','#188038'],
-   ['Remaining scale',100-score,null,'#c1cadc']
-  ],score===null?'Not rated':score+' / 100 · AI estimate'),
-  snapshotChart('Documented evidence',String(strengths.length+gaps.length),[
-   ['Strengths',strengths.length,null,'#188038'],['Evidence gaps',gaps.length,null,'#986000']
-  ],strengths.length+gaps.length?'Items listed in the AI analysis':'No evidence breakdown supplied')
- );
- return charts;
+ const chronology=[['Usable dates',dated,null,'#4285f4'],['Dates unclear',entries.length-dated,null,'#69768d']];
+ const verification=Object.keys(verificationLevels).map(priority=>{
+  const [label,color]=verificationLevel(priority);
+  return [label,levels.get(priority)||0,null,color];
+ });
+ const alignment=score===null?[]:[['AI alignment',score,score+' / 100','#188038'],['Remaining scale',100-score,null,'#c1cadc']];
+ const evidence=[['Strengths',strengths.length,null,'#188038'],['Evidence gaps',gaps.length,null,'#b06000']];
+ const skills=[...new Set(briefing.documented_skills)],claimCount=listedClaims(briefing).length;
+ const evidenceChart=()=>snapshotChart('Evidence breakdown',String(strengths.length+gaps.length),evidence,
+  strengths.length+gaps.length?'Count of items in the AI assessment':'No evidence breakdown supplied');
+ return [
+  ['Summary',briefing.not_provided?'Unavailable':'Hinglish briefing','#4285f4',renderBriefing()],
+  ['Career timeline',entries.length?entries.length+' entries':'Unavailable','#4285f4',
+   profileDetail(renderCareerTimeline(),snapshotChart('Date coverage',String(entries.length),chronology,entries.length?'':'No timeline supplied')),chronology],
+  ['Resume claims',claimCount?claimCount+' claims':briefing.claimed_items===null?'Unavailable':'None listed','#6743a3',renderClaimedItems(briefing)],
+  ['Verification',briefing.not_provided?'Unavailable':verificationReviews.length+' to review','#ea4335',
+   profileDetail(renderVerification(),snapshotChart('Verification levels',String(verificationReviews.length),verification,
+    verificationReviews.length?'':briefing.not_provided?'Analysis unavailable':'No points to verify')),verification],
+  ['JD alignment',score===null?'Not rated':score+' / 100','#34a853',renderCompatibility(),alignment],
+  ['Resume skills',skills.length?skills.length+' listed':'Unavailable','#4285f4',renderEvidenceTiles('Resume-stated skills',skills,'#4285f4','profile-skill-grid')],
+  ['Strengths',strengths.length?strengths.length+' listed':'None listed','#34a853',
+   profileDetail(renderEvidenceTiles('Documented strengths',strengths,'#188038'),evidenceChart()),evidence],
+  ['Evidence gaps',gaps.length?gaps.length+' listed':'None listed','#d08700',
+   profileDetail(renderEvidenceTiles('Evidence gaps',gaps,'#b06000'),evidenceChart()),evidence]
+ ];
+}
+function renderEvidenceTiles(title,items,accent,layout='evidence-tiles'){
+ const card=overviewCard(title);
+ if(items.length){
+  const list=element('ul',layout);
+  for(const item of items){
+   const tile=element('li','',item);
+   tile.style.setProperty('--card-accent',accent);
+   list.append(tile);
+  }
+  card.append(list);
+ }else card.append(element('p','muted','No information supplied for this section.'));
+ return card;
 }
 function renderBriefing(){
  const data=interview.candidate_briefing;
@@ -2535,30 +2950,49 @@ function renderCareerTimeline(){
   if(furthest&&item.start.start<furthest.end.end)item.overlap=furthest.overlap=true;
   if(!furthest||item.end.end>furthest.end.end)furthest=item;
  }
- card.append(element('p','overview-source','Resume-stated dates, contributions and outcomes'));
- if(ranged.some(item=>item.overlap))card.append(element('span','evidence-pill overlap','Overlapping periods'));
- const timeline=element('ol','career-timeline');
- const undated=element('ul','timeline-undated');
- for(const item of [...dated,...entries.filter(item=>item.issue)]){
+ const strip=element('div','career-strip no-print'),selected=element('div','career-selected');
+ strip.setAttribute('role','group');
+ strip.setAttribute('aria-label','Career entries in chronological order');
+ const steps=[],details=[];
+ let active=-1;
+ function selectEntry(index){
+  if(index===active)return;
+  active=index;
+  careerEntryIndex=index;
+  steps.forEach((step,i)=>{
+   step.setAttribute('aria-pressed',String(i===active));
+   details[i].hidden=i!==active;
+  });
+  queueSessionSave();
+ }
+ for(const [index,item] of [...dated,...entries.filter(item=>item.issue)].entries()){
   const {entry,issue,approx}=item;
-  const row=element('li',issue?'':'timeline-item'),body=element('article','timeline-body');
+  const body=element('article','timeline-body'),step=element('button','career-step');
+  body.id='careerEntry'+index;
+  step.type='button';
+  step.setAttribute('aria-controls',body.id);
+  step.append(element('strong','',issue?'Date unclear':entry.period),element('span','',entry.role_or_project));
+  step.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')selectEntry(index);});
+  step.addEventListener('focus',()=>selectEntry(index));
+  step.addEventListener('click',()=>selectEntry(index));
   const badges=element('div','overview-pills');
-  badges.append(element('span','timeline-period',entry.period));
+  badges.append(element('span','evidence-pill overlap',entry.period));
   if(issue)badges.append(element('span','evidence-pill',issue));
   else if(approx)badges.append(element('span','evidence-pill','Year precision'));
   if(item.overlap)badges.append(element('span','evidence-pill overlap','Overlapping period'));
-  body.append(badges,element('strong','',entry.role_or_project));
+  body.append(element('strong','',entry.role_or_project),badges);
   const contribution=element('p','',entry.contribution);
   const outcome=element('p','muted','Scale or outcome: '+entry.scale_or_outcome);
   if(entry.contribution.length+entry.scale_or_outcome.length>380)body.append(detailPanel('Contribution and outcome',contribution,outcome));
   else body.append(contribution,outcome);
-  row.append(body);
-  (issue?undated:timeline).append(row);
+  steps.push(step);
+  details.push(body);
+  strip.append(step);
+  selected.append(body);
  }
- if(dated.length)card.append(timeline);
- if(undated.children.length)card.append(element('h3','','Entries without usable dates'),undated);
- if(ranged.length)card.append(detailPanel('Time-axis view',renderCareerGantt(ranged,today)));
- card.append(element('p','hint','Documented duration cannot be calculated accurately without confirmed employment periods.'));
+ selectEntry(Math.min(steps.length-1,Math.max(0,careerEntryIndex)));
+ card.append(strip,selected);
+ if(ranged.length)card.append(detailPanel('Time axis'+(ranged.some(item=>item.overlap)?' · Overlapping periods':''),renderCareerGantt(ranged,today)));
  return card;
 }
 function renderCareerGantt(entries,today){
@@ -2623,68 +3057,58 @@ function reportedReference(text){
  }catch{}
  return result;
 }
-function renderVerification(){
- const card=overviewCard('Claims to verify','claimReview');
+function renderVerification(sectionId='claimReview'){
+ const card=overviewCard('Claims to verify',sectionId);
  const data=interview.candidate_briefing;
  if(!verificationReviews.length){
   card.append(element('p','muted',data.not_provided?'Verification analysis was not provided in this import.':'No specific verification points were identified.'));
   return card;
  }
  const entries=verificationReviews.map((review,index)=>({review,index,...parseVerificationClaim(review.claim)}));
- card.append(element('p','overview-source','AI-generated verification points \u00b7 '+entries.length+' total'));
+ card.append(element('p','overview-source','AI-generated verification points · '+entries.length+' total'));
  const counts=element('div','overview-pills');
- const classifications=[...Object.values(verificationClasses),['unclassified','Unclassified']];
- for(const [kind,label] of classifications){
-  counts.append(element('span','evidence-pill '+kind,label+' '+entries.filter(item=>item.kind===kind).length));
+ for(const [kind,label] of [...Object.values(verificationClasses),['unclassified','Unclassified']]){
+  const count=entries.filter(item=>item.kind===kind).length;
+  if(count)counts.append(element('span','evidence-pill '+kind,label+' '+count));
  }
  card.append(counts);
- const controls=element('div','overview-filter no-print');
- const filter=element('select'),sort=element('select');
- for(const [value,label] of [['all','All'],...Object.keys(verificationLevels).map(priority=>[priority,verificationLevel(priority)[0]]),...classifications,['unreviewed','Unreviewed']]){
-  const option=element('option','',label);option.value=value;filter.append(option);
- }
- for(const [value,label] of [['original','Original order'],['priority','High priority first']]){
-  const option=element('option','',label);option.value=value;sort.append(option);
- }
- const filterLabel=element('label','','Filter claims'),sortLabel=element('label','','Sort claims');
- filterLabel.append(filter);sortLabel.append(sort);controls.append(filterLabel,sortLabel);
  const levelTabs=element('div','pillrow claim-levels no-print');
  levelTabs.setAttribute('role','group');
  levelTabs.setAttribute('aria-label','Filter by verification level');
- for(const priority of ['all','high','medium','low']){
+ const list=element('div'),empty=element('p','muted no-print','No verification points match this filter.');
+ const priorities=['all','high','medium','low'];
+ if(entries.some(item=>!item.priority))priorities.push('unranked');
+ for(const priority of priorities){
   const label=priority==='all'?'All verification points':verificationLevel(priority)[0];
-  const count=priority==='all'?entries.length:entries.filter(item=>item.priority===priority).length;
-  const button=overviewButton(label+' · '+count,()=>{filter.value=priority;refreshClaims();},'small level-'+priority);
+  const count=priority==='all'?entries.length:entries.filter(item=>(item.priority||'unranked')===priority).length;
+  const button=overviewButton(label+' · '+count,()=>showClaimLevel(priority),'small level-'+priority);
   button.dataset.level=priority;
+  button.title=priority==='all'?'Show all verification points':'Show verification points at this level';
   levelTabs.append(button);
  }
- const list=element('div'),empty=element('p','muted','No verification points match this filter.');
- empty.hidden=true;
- for(const item of entries)item.card=renderVerificationCard(item,refreshClaims,filter);
- function refreshClaims(){
-  const weight={high:3,medium:2,low:1};
-  const ordered=sort.value==='priority'?[...entries].sort((a,b)=>(weight[b.priority]||0)-(weight[a.priority]||0)):entries;
-  const selection=filter.value||'all';
-  for(const button of levelTabs.children)button.setAttribute('aria-pressed',String(button.dataset.level===selection));
-  let count=0;
-  for(const item of ordered){
-   const matches=selection==='all'||selection===item.kind||selection===(item.priority||'unranked')||
-    selection==='unreviewed'&&item.review.status===verificationStatuses[0];
-   item.card.hidden=!matches;
-   if(matches)count++;
-  }
-  list.replaceChildren(...ordered.map(item=>item.card));
-  empty.hidden=count!==0;
+ for(const item of entries){
+  item.card=renderVerificationCard(item,sectionId);
+  list.append(item.card);
  }
- filter.addEventListener('change',refreshClaims);
- sort.addEventListener('change',refreshClaims);
- refreshClaims();
- card.append(levelTabs,controls,list,empty);
+ function showClaimLevel(level){
+  claimFilterLevels[sectionId]=level;
+  for(const button of levelTabs.children)button.setAttribute('aria-pressed',String(button.dataset.level===level));
+  let visible=0;
+  for(const item of entries){
+   item.card.hidden=level!=='all'&&(item.priority||'unranked')!==level;
+   if(!item.card.hidden)visible++;
+  }
+  empty.hidden=visible!==0;
+ }
+ const restored=claimFilterLevels[sectionId];
+ showClaimLevel(priorities.includes(restored)?restored:'all');
+ card.append(levelTabs,list,empty);
  return card;
 }
-function renderVerificationCard(item,refresh,filter){
+function renderVerificationCard(item,sectionId){
  const {kind,label,priority,raw,fields,index,review}=item;
  const card=element('article','claim-card'),pills=element('div','overview-pills');
+ card.dataset.reviewIndex=String(index);
  pills.append(element('span','evidence-pill '+kind,label),element('span','evidence-pill level-'+priority,verificationLevel(priority)[0]));
  card.append(pills);
  if(fields){
@@ -2695,36 +3119,50 @@ function renderVerificationCard(item,refresh,filter){
   }
   if(fields['interview question'])card.append(element('p','claim-probe no-print verification-question',fields['interview question']));
   const details=element('details','claim-details');
+  details.id=sectionId+'Evidence'+index;
   details.append(element('summary','','Evidence and observation'));
   if(fields.evidence)details.append(element('h3','','Resume evidence'),element('p','',fields.evidence));
   if(fields.observation)details.append(element('h3','','AI observation'),element('p','',fields.observation));
   if(fields['external source'])details.append(element('h3','','Reported external reference'),reportedReference(fields['external source']));
   if(details.children.length>1)card.append(details);
   const original=detailPanel('Original text',element('p','',raw));
+  original.id=sectionId+'Original'+index;
   original.className+=' no-print';
   card.append(original);
  }else card.append(element('p','claim-title',raw));
- const status=element('select'),statusLabel=element('label','no-print','Interviewer status');
+ const status=element('select','claim-review-status'),statusLabel=element('label','no-print','Interviewer status');
  status.setAttribute('aria-label','Verification point '+(index+1)+' status');
  for(const label of verificationStatuses){const option=element('option','',label);option.value=label;status.append(option);}
  status.value=review.status;
  statusLabel.append(status);
  status.addEventListener('change',()=>{
   review.status=status.value;
-  if(filter.value==='unreviewed'){refresh();filter.focus();}
+  syncClaimReview(index);
   document.dispatchEvent(new Event('verificationchange'));
  });
- const notes=element('textarea');
+ const notes=element('textarea','claim-review-notes');
  notes.rows=2;
+ notes.value=review.notes;
  notes.setAttribute('aria-label','Interviewer note for verification point '+(index+1));
  notes.addEventListener('input',()=>{
   review.notes=notes.value;
+  syncClaimReview(index);
   document.dispatchEvent(new Event('verificationchange'));
  });
  const notePanel=detailPanel('Interviewer notes',notes);
+ notePanel.id=sectionId+'Notes'+index;
  notePanel.className+=' no-print';
  card.append(statusLabel,notePanel);
  return card;
+}
+function syncClaimReview(index){
+ const review=verificationReviews[index];
+ for(const card of document.querySelectorAll('.claim-card')){
+  if(Number(card.dataset.reviewIndex)!==index)continue;
+  const status=card.querySelector('.claim-review-status'),notes=card.querySelector('.claim-review-notes');
+  if(status&&status.value!==review.status)status.value=review.status;
+  if(notes&&notes.value!==review.notes)notes.value=review.notes;
+ }
 }
 function renderCompatibility(){
  const card=overviewCard('Resume-to-JD alignment','compatibility'),data=interview.profile_compatibility;
@@ -2736,18 +3174,6 @@ function renderCompatibility(){
   card.append(element('strong','fit-score',data.score+' / 100'),meter);
  }else card.append(element('strong','',data.evidence_status==='sufficient'?'Not rated':'Not rated \u2014 insufficient evidence'));
  card.append(element('p','fit-summary',data.summary));
- const grid=element('div','fit-grid');
- for(const [title,items,cls] of [['Documented alignment',data.strengths,'strengths'],['Requirements to explore',data.gaps,'gaps']]){
-  const section=element('section','fit-detail '+cls);
-  section.append(element('h3','',title));
-  if(items.length){
-   const list=element('ul');
-   for(const item of items)list.append(element('li','',item));
-   section.append(list);
-  }else section.append(element('p','muted','No evidence supplied in this response.'));
-  grid.append(section);
- }
- card.append(grid);
  return card;
 }
 function element(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -2924,7 +3350,10 @@ function hasLiveSessionChanges(){
   statuses.some(status=>status!=='pending')||assessments.some(value=>value!==assessmentOptions[0])||
   [notes,observations,followUpNotes].some(items=>items.some(value=>value.trim()));
 }
+let liveVerificationMode=false;
 function resetLiveSession(){
+ liveVerificationMode=false;
+ $('liveVerification').replaceChildren();
  clearInterviewTimer();
  exitInterviewFullscreen();
  notes=[];
@@ -2940,6 +3369,11 @@ function resetLiveSession(){
  spacedPhrases=false;
  setCategoryTabs(true);
  resetQuestionFilters();
+ $('liveTools').open=false;
+ $('questionPages').replaceChildren();
+ delete $('questionPages').dataset.questions;
+ $('categoryPieLegend').replaceChildren();
+ closeCategoryChart();
  $('sessionSummary').replaceChildren();
  $('sessionNotes').value='';
  message('notesMessage','');
@@ -2972,13 +3406,31 @@ function updateSessionSummary(){
   element('p','muted',claims.length?discussed+' verification points discussed · '+outstanding+' outstanding':'No verification points to review.')
  );
 }
-document.addEventListener('verificationchange',updateSessionSummary);
+document.addEventListener('verificationchange',()=>{
+ updateSessionSummary();
+ updateVerificationTab();
+});
 function updateProgress(){
  const {asked,skipped,pending}=questionCounts(),total=interview.questions.length;
+ const askedStop=asked/total*100,processedStop=(asked+skipped)/total*100;
  $('progressLabel').textContent=asked+' asked · '+skipped+' skipped · '+pending+' pending · '+(asked+skipped)+' of '+total+' processed';
- for(const [id,n] of [['progressBar',asked],['skippedBar',skipped],['pendingBar',pending]])$(id).style.width=(n/total*100)+'%';
+ const ring=$('liveProgressRing');
+ ring.textContent=Math.round(processedStop)+'%';
+ ring.style.background=`radial-gradient(circle,#f5f5ff 54%,transparent 55%),conic-gradient(#188038 0% ${askedStop}%,#f9ab00 ${askedStop}% ${processedStop}%,#b9c5e1 ${processedStop}% 100%)`;
  updateTopicProgress();
  updateSessionSummary();
+}
+function updateCategoryProgress(){
+ if(!interview)return;
+ const counts={asked:0,skipped:0,pending:0};
+ for(const [index,question] of interview.questions.entries()){
+  if(activeCategory===ALL_QUESTIONS||question.topic===activeCategory)counts[statuses[index]]++;
+ }
+ const total=counts.asked+counts.skipped+counts.pending;
+ for(const [id,status] of [['progressBar','asked'],['skippedBar','skipped'],['pendingBar','pending']]){
+  $(id).style.width=(total?counts[status]/total*100:0)+'%';
+ }
+ $('topicProgressLabel').textContent=(activeCategory===ALL_QUESTIONS?'All topics':activeCategory)+' · '+counts.asked+' asked · '+counts.skipped+' skipped · '+counts.pending+' pending';
 }
 function addNoteField(parent,index,label,values){
  const input=element('textarea','notes');
@@ -2989,36 +3441,59 @@ function addNoteField(parent,index,label,values){
  input.addEventListener('input',()=>values[index]=input.value);
  parent.append(caption,input);
 }
-function fillSelect(select,placeholder,values){
- const blank=element('option','',placeholder);
- blank.value='';
- select.replaceChildren(blank);
- for(const value of values){
-  const option=element('option','',value);
-  option.value=value;
-  select.append(option);
+const liveFilterIds=['questionStatusFilter','questionTypeFilter','questionPoolFilter'];
+function renderLiveFilterPills(){
+ const types=[...new Set(interview.questions.map(q=>q.type))];
+ const groups=[
+  ['questionStatusPills','Status',[['','Any'],['pending','Pending'],['asked','Asked'],['skipped','Skipped']]],
+  ['questionTypePills','Type',[['','Any'],...types.map(type=>[type,type])]],
+  ['questionPoolPills','Pool',[['','All'],['core','Core'],['reserve','Reserve']]]
+ ];
+ groups.forEach(([id,title,options],index)=>{
+  const group=$(id),input=$(liveFilterIds[index]);
+  group.hidden=input.disabled||(index===1&&types.length<2);
+  group.replaceChildren(element('span','filter-label',title));
+  for(const [value,label] of options){
+   const button=element('button','live-filter-pill',label);
+   button.type='button';
+   button.dataset.filterValue=value;
+   button.dataset.filterFor=input.id;
+   button.title=value?'Show '+label+' questions':'Show all questions for this filter';
+   button.addEventListener('click',()=>{
+    input.value=value;
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+   });
+   group.append(button);
+  }
+ });
+}
+function syncLiveFilterPills(){
+ for(const button of document.querySelectorAll('.live-filter-pill')){
+  button.setAttribute('aria-pressed',String($(button.dataset.filterFor).value===button.dataset.filterValue));
  }
- select.value='';
 }
 function render(){
  resetLiveSession();
+ readerMode=true;
  $('empty').hidden=true;
  $('liveContent').hidden=false;
  $('print').disabled=false;
- $('liveTitle').textContent=interview.candidate_name;
- $('liveSummary').textContent=interview.role+' · '+interview.duration_minutes+' min';
+ const core=interview.core_question_count;
+ $('poolLabel').textContent=interview.duration_minutes+' min session · '+(core===null?interview.questions.length+' questions':core+' core + '+(interview.questions.length-core)+' reserve');
+ $('questionPoolFilter').disabled=core===null||core===interview.questions.length;
  $('questions').replaceChildren();
  notes=interview.questions.map(()=>'');
  observations=notes.slice();
  followUpNotes=notes.slice();
  statuses=notes.map(()=>'pending');
  assessments=notes.map(()=>assessmentOptions[0]);
- fillSelect($('questionTypeFilter'),'All types',[...new Set(interview.questions.map(q=>q.type))]);
+ renderLiveFilterPills();
  interview.questions.forEach((question,index)=>{
   const article=element('article','question'),head=element('div','qhead'),meta=element('div','meta');
   article.dataset.index=index;
   article.dataset.topic=question.topic;
   meta.append(element('span','qnum','Q'+String(index+1).padStart(2,'0')),element('span','tag',question.topic),element('span','tag',question.type));
+  if(core!==null&&index>=core)meta.append(element('span','tag reserve-tag','Reserve'));
   if(question.estimated_minutes)meta.append(element('span','muted',question.estimated_minutes+' min'));
   const controls=element('div','row no-print'),asked=element('button','status','Asked'),skipped=element('button','status skip','Skip');
   for(const control of [asked,skipped]){
@@ -3044,6 +3519,7 @@ function render(){
   detail(body,'Reveal expected answer',question.expected_answer,{privateAnswer:true});
   detail(body,'Follow-up question',question.follow_up_segments,{follow:true});
   const review=element('details','notes-detail');
+  review.id='questionNotes'+(index+1);
   review.append(element('summary','','Interviewer notes and assessment'));
   addNoteField(review,index,'Candidate answer notes',notes);
   addNoteField(review,index,'Technical observations',observations);
@@ -3070,48 +3546,175 @@ function render(){
 }
 function visibleIndices(){
  if(!interview)return [];
- const status=$('questionStatusFilter').value,type=$('questionTypeFilter').value;
+ const status=$('questionStatusFilter').value,type=$('questionTypeFilter').value,pool=$('questionPoolFilter').value;
  const indices=[];
  interview.questions.forEach((question,index)=>{
   if((activeCategory===ALL_QUESTIONS||question.topic===activeCategory)&&
-   (!status||statuses[index]===status)&&(!type||question.type===type))indices.push(index);
+   (!status||statuses[index]===status)&&(!type||question.type===type)&&
+   (!pool||(index<(interview.core_question_count??interview.questions.length)?'core':'reserve')===pool))indices.push(index);
  });
  return indices;
 }
 function buildTabs(){
  const tabs=$('tabs');
+ const legend=$('categoryPieLegend');
  tabs.replaceChildren();
+ legend.replaceChildren();
  if(!interview)return;
+ let segmentStart=0;
+ const segments=[];
  for(const topic of [ALL_QUESTIONS,...new Set(interview.questions.map(q=>q.topic))]){
   const button=element('button','tab');
   button.type='button';
-  if(topic!==ALL_QUESTIONS)button.dataset.category=topic;
-  button.addEventListener('click',()=>{
-   activeCategory=topic;
-   readerIndex=0;
-   hidePrivate();
-   applyView();
-  });
+  if(topic!==ALL_QUESTIONS){
+   button.dataset.category=topic;
+   const slice=element('li'),link=element('button');
+   const color=`hsl(${(218+segments.length*137.5)%360} 68% 43%)`;
+   const swatch=element('span','plan-swatch');
+   const segmentEnd=segmentStart+interview.questions.filter(q=>q.topic===topic).length/interview.questions.length*100;
+   segments.push(color+' '+segmentStart+'% '+Math.min(segmentEnd,100)+'%');
+   segmentStart=segmentEnd;
+   swatch.style.backgroundColor=color;
+   swatch.setAttribute('aria-hidden','true');
+   link.type='button';
+   link.dataset.category=topic;
+   link.append(swatch,element('span','category-pie-label'));
+   link.addEventListener('click',()=>{
+    selectLiveCategory(topic);
+    closeCategoryChart();
+    button.focus();
+   });
+   slice.append(link);
+   legend.append(slice);
+  }
+  button.addEventListener('click',()=>selectLiveCategory(topic));
   tabs.append(button);
  }
+ updateVerificationTab();
+ const pie='conic-gradient('+segments.join(', ')+')';
+ $('categoryPieMini').style.background=pie;
+ $('categoryPieLarge').style.background=pie;
+ closeCategoryChart();
  updateTopicProgress();
 }
+function selectLiveCategory(topic){
+ liveVerificationMode=false;
+ activeCategory=topic;
+ readerIndex=0;
+ hidePrivate();
+ applyView();
+}
 function updateTopicProgress(){
- for(const button of $('tabs').querySelectorAll('button')){
-  const topic=button.dataset.category;
-  const questions=interview.questions.filter(q=>topic===undefined||q.topic===topic);
-  const asked=interview.questions.filter((q,i)=>statuses[i]==='asked'&&(topic===undefined||q.topic===topic)).length;
-  button.textContent=(topic??'All questions')+' ('+asked+'/'+questions.length+' asked)';
+ const counts=new Map();
+ for(const [index,question] of interview.questions.entries()){
+  const count=counts.get(question.topic)||{total:0,asked:0};
+  count.total++;
+  if(statuses[index]==='asked')count.asked++;
+  counts.set(question.topic,count);
+ }
+ counts.set(ALL_QUESTIONS,{total:interview.questions.length,asked:questionCounts().asked});
+ for(const button of [...$('tabs').querySelectorAll('button'),...$('categoryPieLegend').querySelectorAll('button')]){
+  const topic=button.dataset.category??ALL_QUESTIONS;
+  const {total,asked}=counts.get(topic);
+  const label=(topic===ALL_QUESTIONS?'All questions':topic)+' · '+asked+'/'+total+' asked';
+  const caption=button.querySelector('.category-pie-label')||button;
+  caption.textContent=label;
  }
 }
+function updateVerificationTab(){
+ const tab=$('liveVerificationTab');
+ if(!tab)return;
+ const reviewed=verificationReviews.filter(review=>review.status!==verificationStatuses[0]).length;
+ tab.textContent='Verification'+(verificationReviews.length?' · '+reviewed+'/'+verificationReviews.length+' reviewed':'');
+}
+$('liveVerificationTab').addEventListener('click',()=>{
+ if(!interview)return;
+ liveVerificationMode=true;
+ hidePrivate();
+ applyView();
+ window.scrollTo(0,0);
+});
+function renderQuestionPages(indices){
+ const strip=$('questionPages');
+ const categoryIndices=interview.questions.flatMap((q,i)=>activeCategory===ALL_QUESTIONS||q.topic===activeCategory?[i]:[]);
+ const key=categoryIndices.join(',');
+ if(strip.dataset.questions!==key){
+  strip.dataset.questions=key;
+  strip.replaceChildren();
+  for(const index of categoryIndices){
+   const button=element('button','question-page');
+   button.type='button';
+   button.addEventListener('click',()=>{
+    const target=visibleIndices().indexOf(index);
+    if(target<0)return;
+    readerMode=true;
+    readerIndex=target;
+    hidePrivate();
+    applyView();
+   });
+   strip.append(button);
+  }
+ }
+ const visible=new Set(indices),current=indices[readerIndex];
+ let selected;
+ categoryIndices.forEach((index,ordinal)=>{
+  const button=strip.children[ordinal],status=statuses[index];
+  button.textContent=String(ordinal+1)+(status==='asked'?' ✓':status==='skipped'?' –':'');
+  button.dataset.status=status;
+  button.disabled=!visible.has(index);
+  button.setAttribute('aria-label','Question '+(ordinal+1)+' in this category, '+status+(button.disabled?', filtered out':''));
+  if(readerMode&&index===current){
+   button.setAttribute('aria-current','step');
+   selected=button;
+  }else button.removeAttribute('aria-current');
+ });
+ if(selected?.offsetWidth){
+  if(selected.offsetLeft<strip.scrollLeft)strip.scrollLeft=selected.offsetLeft;
+  else if(selected.offsetLeft+selected.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=selected.offsetLeft+selected.offsetWidth-strip.clientWidth;
+ }
+}
+let categoryChartPinned=false;
+function showCategoryChart(show){
+ $('categoryChartPanel').hidden=!show;
+ $('categoryChartToggle').setAttribute('aria-expanded',String(show));
+}
+function closeCategoryChart(){
+ categoryChartPinned=false;
+ showCategoryChart(false);
+}
+$('categoryChart').addEventListener('pointerenter',event=>{
+ if(event.pointerType==='mouse')showCategoryChart(true);
+});
+$('categoryChart').addEventListener('pointerleave',()=>{
+ if(!categoryChartPinned&&!$('categoryChart').contains?.(document.activeElement))showCategoryChart(false);
+});
+$('categoryChart').addEventListener('focusin',()=>showCategoryChart(true));
+$('categoryChart').addEventListener('focusout',event=>{
+ if(!$('categoryChart').contains?.(event.relatedTarget))closeCategoryChart();
+});
+$('categoryChartToggle').addEventListener('click',()=>{
+ if(categoryChartPinned)closeCategoryChart();
+ else{categoryChartPinned=true;showCategoryChart(true);}
+});
+$('categoryChart').addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+  $('categoryChartToggle').focus();
+  closeCategoryChart();
+ }
+});
+document.addEventListener('pointerdown',event=>{
+ if(!$('categoryChartPanel').hidden&&!$('categoryChart').contains?.(event.target))closeCategoryChart();
+});
 function hidePrivate(){
  document.querySelectorAll('.private-answer[open]').forEach(panel=>panel.open=false);
 }
 function resetQuestionFilters(){
+ liveVerificationMode=false;
  activeCategory=ALL_QUESTIONS;
  readerIndex=0;
  $('questionStatusFilter').value='';
  $('questionTypeFilter').value='';
+ $('questionPoolFilter').value='';
  hidePrivate();
 }
 function applyView(){
@@ -3122,10 +3725,18 @@ function applyView(){
   card.hidden=readerMode?index!==indices[readerIndex]:!visible.has(index);
  }
  for(const button of $('tabs').querySelectorAll('button')){
-  button.setAttribute('aria-pressed',String((button.dataset.category??ALL_QUESTIONS)===activeCategory));
+  const selected=!liveVerificationMode&&(button.dataset.category??ALL_QUESTIONS)===activeCategory;
+  button.setAttribute('aria-pressed',String(selected));
  }
- $('noMatchingQuestions').hidden=indices.length>0;
- $('readerNav').hidden=!readerMode||!indices.length;
+ $('liveVerificationTab').setAttribute('aria-pressed',String(liveVerificationMode));
+ $('liveVerification').hidden=!liveVerificationMode;
+ $('questions').hidden=liveVerificationMode;
+ $('liveTools').hidden=liveVerificationMode;
+ $('topicProgressLabel').parentElement.hidden=liveVerificationMode;
+ $('noMatchingQuestions').hidden=liveVerificationMode||indices.length>0;
+ $('readerNav').hidden=!interview||liveVerificationMode;
+ syncLiveFilterPills();
+ if(interview)renderQuestionPages(indices);
  $('prevQ').disabled=readerIndex===0;
  $('nextQ').disabled=readerIndex>=indices.length-1;
  $('readerCount').textContent=(indices.length?readerIndex+1:0)+' of '+indices.length+' · '+(activeCategory===ALL_QUESTIONS?'All questions':activeCategory);
@@ -3142,6 +3753,8 @@ function applyView(){
  $('questions').classList.toggle('spaced-phrases',spacedPhrases);
  $('questions').classList.toggle('monochrome',monochrome);
  document.documentElement.style.setProperty('--reading-size',fontSize+'px');
+ updateCategoryProgress();
+ queueSessionSave();
 }
 function selectReadingMode(single,focus=false){
  readerMode=single;
@@ -3158,8 +3771,7 @@ $('monochromeMode').addEventListener('click',()=>{monochrome=!monochrome;applyVi
 $('fontUp').addEventListener('click',()=>{fontSize=Math.min(42,fontSize+2);applyView();});
 $('fontDown').addEventListener('click',()=>{fontSize=Math.max(17,fontSize-2);applyView();});
 $('hideAnswers').addEventListener('click',hidePrivate);
-$('liveOverview').addEventListener('click',()=>showPage('overview'));
-for(const id of ['questionStatusFilter','questionTypeFilter'])$(id).addEventListener('change',()=>{
+for(const id of liveFilterIds)$(id).addEventListener('change',()=>{
  readerIndex=0;
  hidePrivate();
  applyView();
@@ -3169,6 +3781,7 @@ $('resetQuestionFilters').addEventListener('click',()=>{
  applyView();
 });
 function moveReader(delta){
+ readerMode=true;
  readerIndex+=delta;
  hidePrivate();
  applyView();
@@ -3176,7 +3789,7 @@ function moveReader(delta){
 $('prevQ').addEventListener('click',()=>moveReader(-1));
 $('nextQ').addEventListener('click',()=>moveReader(1));
 document.addEventListener('keydown',event=>{
- if(document.body.dataset.view!=='interview'||!readerMode||!interview||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||
+ if(document.body.dataset.view!=='interview'||liveVerificationMode||!readerMode||!interview||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||
   event.target.closest?.('input,textarea,select,button,summary,a,[contenteditable]'))return;
  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
   event.preventDefault();
@@ -3208,10 +3821,16 @@ function buildInterview(){
   $('jsonFallback').open=true;
   return;
  }
+ commitInterview(raw,data);
+}
+function commitInterview(raw,data){
+ clipboardTrip=null;
  const reviewedClaims=interview&&getVerificationReviews().some(({status,notes})=>status!==verificationStatuses[0]||notes.trim());
  if(interview&&(hasLiveSessionChanges()||reviewedClaims)&&!confirm('Replace this interview and discard its notes, timer, and review progress?'))return;
  importedInterview=raw;
  interview=data;
+ profileTabIndex=0;
+ careerEntryIndex=0;
  render();
  renderOverview();
  updateSessionSummary();
@@ -3317,7 +3936,7 @@ $('reset').addEventListener('click',()=>{
  cancelDictation();
  clearResume();
  for(const id of ['role','jd','resumeText','specialNotes','jsonInput'])$(id).value='';
- duration=45;
+ duration=120;
  difficulty="Medium";
  preferredTopics.clear();
  syncBuilderChoices();
@@ -3328,9 +3947,10 @@ $('reset').addEventListener('click',()=>{
  resetLiveSession();
  resetBuilderInputs();
  $('overviewContent').replaceChildren();
+ profileTabIndex=0;
+ careerEntryIndex=0;
+ setOverviewTheme(false);
  verificationReviews=[];
- $('overviewWarnings').hidden=true;
- $('overviewWarnings').textContent='';
  $('questions').replaceChildren();
  $('tabs').replaceChildren();
  $('empty').hidden=false;
@@ -3340,9 +3960,9 @@ $('reset').addEventListener('click',()=>{
  $('buildMessage').classList.remove('warning');
  step(1);
  showPage('builder');
+ clearLocalSession();
 });
 document.querySelectorAll('[data-step]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.step!=='3'||interview)step(Number(a.dataset.step));}));
-updateJd();
 for(const control of document.querySelectorAll('body [data-view]')){
  control.addEventListener('click',event=>{
   event.preventDefault();
@@ -3357,7 +3977,210 @@ window.addEventListener('popstate',()=>{
  const view=interview?historyView():'builder';
  if(view!==document.body.dataset.view)showPage(view,false);
 });
+const sessionKey='interview-builder.session.v1';
+const sessionResetKey=sessionKey+'.reset';
+const sessionFields=['role','jd','resumeText','specialNotes','jsonInput','sessionNotes'];
+const questionFilters=['questionStatusFilter','questionTypeFilter','questionPoolFilter'];
+let sessionDatabase,sessionQueue=Promise.resolve(),sessionSaveTimer;
+let restoringSession=true,sessionDirty=false,storedResume=null,resumeToken=null;
+function openSessionDatabase(){
+ if(!window.indexedDB)return Promise.resolve(null);
+ if(!sessionDatabase)sessionDatabase=new Promise(resolve=>{
+  try{
+   const request=window.indexedDB.open('InterviewBuilderLocal',1);
+   request.onupgradeneeded=()=>request.result.createObjectStore('session');
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=request.onblocked=()=>resolve(null);
+  }catch{resolve(null);}
+ });
+ return sessionDatabase;
+}
+async function sessionRecord(action,key,value){
+ const db=await openSessionDatabase();
+ if(!db)throw Error('Browser file storage is unavailable.');
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('session',action==='get'?'readonly':'readwrite');
+  const store=tx.objectStore('session');
+  const request=action==='get'?store.get(key):action==='put'?store.put(value,key):store.delete(key);
+  tx.oncomplete=()=>resolve(request.result);
+  tx.onerror=tx.onabort=()=>reject(tx.error||Error('Local storage operation failed.'));
+ });
+}
+function queueSessionRecord(action,key,value){
+ const operation=sessionQueue.then(()=>sessionRecord(action,key,value));
+ sessionQueue=operation.catch(()=>{});
+ return operation;
+}
+function showStorageError(text){
+ const status=$('storageStatus');
+ status.textContent=text;
+ status.hidden=!text;
+}
+function snapshotSession(){
+ return {
+  version:1,savedAt:Date.now(),page:document.body.dataset.view,rawInterview:importedInterview,
+  fields:Object.fromEntries(sessionFields.map(id=>[id,$(id).value])),
+  duration,difficulty,focus:[...focus],focusCustomized,preferredTopics:[...preferredTopics],pastedJd,
+  uploadedText,attachmentOnly:$('attachmentOnly').checked,resumeToken,
+  resumeName:resumeFile?.name||'',resumeHint:$('resumeHint').textContent,
+  overviewDark,profileTabIndex,careerEntryIndex,liveVerificationMode,claimFilterLevels:{...claimFilterLevels},
+  reviews:getVerificationReviews(),questions:interview?.questions.map((_,index)=>getInterviewQuestionReview(index))||[],
+  live:{category:activeCategory===ALL_QUESTIONS?null:activeCategory,readerMode,readerIndex,fontSize,lines,
+   categoryTabsVisible,distractionFree,monochrome,spacedPhrases,timerElapsedMs,timerStartedAt,
+   filters:Object.fromEntries(questionFilters.map(id=>[id,$(id).value]))},
+  openDetails:[...document.querySelectorAll('details[open]')].filter(item=>item.id&&!item.classList.contains('private-answer')&&!printDisclosures.includes(item)).map(item=>item.id)
+ };
+}
+function saveLocalSession(){
+ if(restoringSession||!sessionDirty)return;
+ clearTimeout(sessionSaveTimer);
+ sessionDirty=false;
+ if(storedResume!==resumeFile){
+  storedResume=resumeFile;
+  resumeToken=resumeFile?String(Date.now())+'-'+Math.random().toString(36).slice(2):null;
+  if(resumeFile){
+   queueSessionRecord('put','resume',{token:resumeToken,file:resumeFile}).catch(()=>{
+    showStorageError('The original resume could not be saved locally. Keep the source file if you need to attach it again.');
+   });
+  }else queueSessionRecord('delete','resume').catch(()=>{});
+ }
+ const snapshot=snapshotSession();
+ try{
+  if(!window.localStorage)throw Error('Browser storage unavailable.');
+  window.localStorage.setItem(sessionKey,JSON.stringify(snapshot));
+ }catch{
+  queueSessionRecord('put','snapshot',snapshot).catch(()=>{
+   showStorageError('Browser storage is full or unavailable. Recent changes may be lost on refresh.');
+  });
+ }
+}
+function queueSessionSave(){
+ if(restoringSession)return;
+ sessionDirty=true;
+ clearTimeout(sessionSaveTimer);
+ sessionSaveTimer=setTimeout(saveLocalSession,120);
+}
+function clearLocalSession(){
+ clearTimeout(sessionSaveTimer);
+ sessionDirty=false;
+ storedResume=null;
+ resumeToken=null;
+ try{
+  window.localStorage?.setItem(sessionResetKey,String(Date.now()));
+  window.localStorage?.removeItem(sessionKey);
+ }catch{}
+ queueSessionRecord('delete','resume').catch(()=>{});
+ queueSessionRecord('delete','snapshot').catch(()=>{});
+ showStorageError('');
+}
+function readLocalSession(){
+ try{return JSON.parse(window.localStorage?.getItem(sessionKey)||'null');}
+ catch{return null;}
+}
+function restoreResume(file,draft){
+ resumeFile=storedResume=file||null;
+ resumeToken=file?draft.resumeToken:null;
+ uploadedText=typeof draft.uploadedText==='string'?draft.uploadedText:'';
+ $('extractedReview').value=uploadedText;
+ $('extractedDetails').hidden=!uploadedText;
+ if(file){
+  setResumeFileDisplay(file);
+  $('attachmentOnly').checked=Boolean(draft.attachmentOnly);
+  $('resumeHint').textContent=uploadedText?'Stored resume text restored.':draft.resumeHint||'Original resume restored.';
+ }else if(draft.resumeName){
+  $('resumeHint').textContent='The original resume could not be restored. Select it again if an attachment is needed.';
+  showStorageError('Original resume unavailable from browser storage.');
+ }
+}
+function restoreLiveState(draft){
+ const live=draft.live||{};
+ const saved=draft.questions||[];
+ interview.questions.forEach((question,index)=>{
+  const review=saved[index];
+  if(!review)return;
+  statuses[index]=['asked','skipped','pending'].includes(review.status)?review.status:'pending';
+  for(const [label,values,key] of [
+   ['Candidateanswernotes',notes,'notes'],['Technicalobservations',observations,'observations'],['Follow-upremarks',followUpNotes,'followUp']
+  ]){
+   values[index]=typeof review[key]==='string'?review[key]:'';
+   const field=$('question'+(index+1)+label.replace(/\W/g,''));
+   if(field)field.value=values[index];
+  }
+  assessments[index]=assessmentOptions.includes(review.assessment)?review.assessment:assessmentOptions[0];
+  $('question'+(index+1)+'Assessment').value=assessments[index];
+  const controls=$('questions').children[index].querySelectorAll('.status');
+  controls[0].setAttribute('aria-pressed',String(statuses[index]==='asked'));
+  controls[1].setAttribute('aria-pressed',String(statuses[index]==='skipped'));
+ });
+ activeCategory=interview.questions.some(question=>question.topic===live.category)?live.category:ALL_QUESTIONS;
+ readerMode=live.readerMode!==false;
+ readerIndex=Number.isInteger(live.readerIndex)?live.readerIndex:0;
+ fontSize=Number.isFinite(live.fontSize)?Math.min(42,Math.max(17,live.fontSize)):23;
+ lines=Boolean(live.lines);
+ distractionFree=Boolean(live.distractionFree);
+ monochrome=Boolean(live.monochrome);
+ spacedPhrases=Boolean(live.spacedPhrases);
+ liveVerificationMode=Boolean(draft.liveVerificationMode);
+ setCategoryTabs(live.categoryTabsVisible!==false);
+ for(const id of questionFilters)$(id).value=live.filters?.[id]||'';
+ $('sessionNotes').value=draft.fields?.sessionNotes||'';
+ timerElapsedMs=Number.isFinite(live.timerElapsedMs)?Math.max(0,live.timerElapsedMs):0;
+ timerStartedAt=Number.isFinite(live.timerStartedAt)?live.timerStartedAt:null;
+ if(timerStartedAt!==null)timerInterval=setInterval(updateTimer,500);
+ updateTimer();
+ applyView();
+ updateProgress();
+}
+async function restoreSession(){
+ try{
+  const local=readLocalSession();
+  const database=window.indexedDB?await sessionRecord('get','snapshot').catch(()=>null):null;
+  const draft=(database?.savedAt||0)>(local?.savedAt||0)?database:local;
+  if(draft?.version!==1)return;
+  let clearedAt=0;
+  try{clearedAt=Number(window.localStorage?.getItem(sessionResetKey)||0);}catch{}
+  if(draft.savedAt<=clearedAt)return;
+  for(const id of sessionFields)$(id).value=typeof draft.fields?.[id]==='string'?draft.fields[id]:'';
+  pastedJd=typeof draft.pastedJd==='string'?draft.pastedJd:null;
+  duration=Object.hasOwn(questionReserve,draft.duration)&&draft.duration!==30?draft.duration:120;
+  difficulty=['Easy','Medium','Hard','Pro'].includes(draft.difficulty)?draft.difficulty:'Medium';
+  focus=new Set(Array.isArray(draft.focus)?draft.focus:[]);
+  focusCustomized=Boolean(draft.focusCustomized);
+  preferredTopics=new Set(Array.isArray(draft.preferredTopics)?draft.preferredTopics:[]);
+  syncBuilderChoices();
+  updateTimeHint();
+  const original=draft.resumeToken?await sessionRecord('get','resume').catch(()=>null):null;
+  restoreResume(original?.token===draft.resumeToken?original?.file:null,draft);
+  setOverviewTheme(Boolean(draft.overviewDark));
+  profileTabIndex=Number.isInteger(draft.profileTabIndex)?draft.profileTabIndex:0;
+  careerEntryIndex=Number.isInteger(draft.careerEntryIndex)?draft.careerEntryIndex:0;
+  if(draft.rawInterview){
+   interview=normalizeInterview(draft.rawInterview);
+   importedInterview=draft.rawInterview;
+   render();
+   renderOverview(Array.isArray(draft.reviews)?draft.reviews:[],draft.claimFilterLevels||{});
+   restoreLiveState(draft);
+   step(3);
+  }
+  updateJd();
+  for(const id of draft.openDetails||[]){
+   const detail=$(id);
+   if(detail?.tagName==='DETAILS'&&!detail.classList.contains('private-answer'))detail.open=true;
+  }
+  showPage(draft.page,false);
+ }catch{
+  showStorageError('Some saved session data could not be restored.');
+ }finally{
+  restoringSession=false;
+ }
+}
+for(const event of ['input','change','click','toggle','verificationchange'])document.addEventListener(event,queueSessionSave,true);
+window.addEventListener('pagehide',saveLocalSession);
+window.addEventListener('beforeunload',saveLocalSession);
+updateJd();
 showPage(historyView(),false);
+restoreSession();
+setupWorkspaceControls();
 </script>
 </body>
 </html>

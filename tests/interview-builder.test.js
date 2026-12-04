@@ -44,7 +44,7 @@ function runChecks(html){
   querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
   closest(selector){if(selector==='button[data-value]'&&this.tagName==='BUTTON'&&this.dataset.value)return this;return this.parent?.closest(selector)||null;}
  }
- function environment(Recognition,approve=()=>true){
+ function environment(Recognition,approve=()=>true,localStorage){
   const root=new Node('root'),stack=[root],ids=new Set();
   for(const match of markup.matchAll(/<\/?([a-z][\w-]*)\b([^>]*)>/gi)){
    const [raw,tag,attrs]=match,name=tag.toLowerCase();
@@ -57,9 +57,9 @@ function runChecks(html){
   assert(stack.length===1,'Unclosed HTML elements');
   const document={body:root.querySelector('body'),documentElement:root.querySelector('html'),getElementById:id=>root.querySelector('#'+id),querySelector:selector=>root.querySelector(selector),querySelectorAll:selector=>root.querySelectorAll(selector),createElement:tag=>new Node(tag),createTextNode:text=>{const n=new Node('#text');n.textContent=text;return n;},addEventListener:(...args)=>root.addEventListener(...args),dispatchEvent:event=>root.dispatchEvent(event)};
   const events={},location={hash:''},history={pushState(state,title,hash){location.hash=hash;}};
-  const window={SpeechRecognition:Recognition,scrollTo(){},addEventListener(type,fn){events[type]=fn;},print(){}};
+  const window={SpeechRecognition:Recognition,localStorage,scrollTo(){},addEventListener(type,fn){events[type]=fn;},print(){}};
   const expose=source+`
-return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPrompt,sample,makePrompt,showPage,preparePrint,clearPrint,ALL_QUESTIONS,careerPeriod,getVerificationReviews,splitAtNaturalPauses,buildInterview,
+return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPrompt,sample,makePrompt,showPage,preparePrint,clearPrint,ALL_QUESTIONS,careerPeriod,getVerificationReviews,splitAtNaturalPauses,buildInterview,queueSessionSave,saveLocalSession,
  get state(){return {interview,notes,statuses,focus:[...focus],focusCustomized,readerMode,activeCategory,categoryTabsVisible};},
  setDuration(value){duration=value;}};`;
   const app=new Function('document','window','navigator','history','location','confirm','Event',expose)(document,window,{language:'en-IN'},history,location,approve,class Event{constructor(type){this.type=type;}});
@@ -75,9 +75,9 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   assert(app.parse(example).questions.length===1,'Prompt example');
   assert(app.parse(JSON.stringify(app.sample)).questions.filter(q=>q.follow_up_segments.length).length===2,'Sample follows contract');
  });
- check('45/60/90-minute samples open Overview',()=>{
+ check('45/60/90/120-minute samples open Overview',()=>{
   assert($('overviewNav').disabled&&$('interviewNav').disabled,'Review and Live disabled before import');
-  for(const duration of [45,60,90]){
+  for(const duration of [45,60,90,120]){
    app.setDuration(duration);
    $('sample').click();
    assert(app.state.interview.duration_minutes===duration,'Duration');
@@ -115,6 +115,13 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
    assert(!app.careerPeriod(period,today).hasRange,'Unusable date plotted: '+period);
   }
   assert(text($('overviewContent')).includes('Overlapping periods'),'Overlap indicator');
+  const steps=$('overviewContent').querySelectorAll('.career-step');
+  const details=$('overviewContent').querySelector('.career-selected').children;
+  assert(steps.length===details.length&&details.filter(item=>!item.hidden).length===1,'Timeline shows only one detail');
+  steps[1].dispatchEvent({type:'pointerenter',pointerType:'mouse'});
+  assert(details[0].hidden&&!details[1].hidden,'Hover switches detail');
+  steps.at(-1).click();
+  assert(!details.at(-1).hidden&&details[1].hidden,'Tap switches detail');
  });
  check('JD keyword matching, case handling, manual override and restore',()=>{
   $('jd').value='ARCHITECTURE, debugging and stakeholder communication';$('jd').dispatchEvent({type:'input'});
@@ -204,18 +211,33 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   get('legacySample').click();
   assert(fresh.app.state.interview===original&&fresh.app.getVerificationReviews()[0].status==='Clarified','Canceled replacement overwrote state');
  });
+ check('Candidate overview uses one detail panel and keeps interview analytics out',()=>{
+  const overview=$('overviewContent');
+  const tabs=overview.querySelectorAll('.profile-tab'),panels=overview.querySelectorAll('.profile-pane');
+  assert(tabs.length===8&&panels.filter(panel=>!panel.hidden).length===1,'Eight cards share one visible section');
+  tabs[2].click();
+  assert(!panels[2].hidden&&panels[0].hidden&&tabs[2].getAttribute('aria-selected')==='true','Claims replaces summary in the same panel');
+  assert($('claimedItems').querySelectorAll('li').length===app.sample.candidate_briefing.claimed_items.length,'Claim inventory rendered as bullets');
+  tabs[3].dispatchEvent({type:'focus'});
+  assert(!panels[3].hidden&&panels[2].hidden,'Keyboard focus switches sections');
+  const levels=$('claimReview').querySelector('.claim-levels');
+  levels.children[2].click();
+  const visible=$('claimReview').querySelectorAll('.claim-card').filter(card=>!card.hidden);
+  assert(visible.length===1&&text(visible[0]).includes('Needs clarification'),'Medium level filters claims');
+  assert(text(overview).includes('Date coverage')&&!text(overview).includes('Time allocation'),'Candidate analytics only');
+  tabs[6].click();
+  assert(panels[3].hidden&&!panels[6].hidden&&panels[6].querySelector('.snapshot-chart'),'Evidence graph appears in the shared detail area');
+ });
  check('Print includes all questions and keeps session state private',()=>{
   const original=app.state.interview;
-  const panels=$('overviewContent').querySelectorAll('.overview-disclosure');
-  assert(panels.length===4&&panels.every(panel=>!panel.open),'Overview details start collapsed');
+  const panels=$('overviewContent').querySelectorAll('.profile-pane');
+  const before=panels.map(panel=>panel.hidden);
   assert(text($('candidateBriefing')).includes('Yeh fictional sample hai'),'Hinglish summary visible in the sample');
-  panels[0].open=true;
   app.preparePrint('report');
-  assert(panels.every(panel=>panel.open),'Print exposes the complete overview');
   assert($('printQuestions').querySelectorAll('.print-question').length===original.questions.length,'All questions printed');
   assert(!text($('printQuestions')).includes('Keep this note'),'Private notes printed');
   app.clearPrint();
-  assert(panels[0].open&&panels.slice(1).every(panel=>!panel.open),'Print restores disclosure state');
+  assert(panels.every((panel,i)=>panel.hidden===before[i]),'Print preserves selected section');
   assert(app.state.interview===original&&$('printQuestions').children.length===0,'Print changed state');
  });
  check('Spoken phrases pause within a sentence and preserve technical lists',()=>{
@@ -237,7 +259,7 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   const live=environment(),get=live.$,data=clone(live.app.sample);
   data.questions[0].topic='All';
   get('jsonInput').value=JSON.stringify(data);
-  live.app.buildInterview();get('interviewNav').click();
+  live.app.buildInterview();get('interviewNav').click();get('listMode').click();
   const cards=get('questions').children,category=get('tabs').children.find(tab=>tab.dataset.category==='All');
   assert(cards.length===data.questions.length&&category,'Live categories built');
   category.click();
@@ -252,6 +274,46 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   assert(get('progressLabel').textContent.includes('1 asked'),'Live progress did not update');
   get('resetQuestionFilters').click();
   assert(cards.every(card=>!card.hidden),'Reset filters did not restore all questions');
+ });
+ check('Live dashboard shows the candidate, reserve pool and progress together',()=>{
+  const live=environment(),get=live.$,data=clone(live.app.sample);
+  data.duration_minutes=120;
+  data.core_question_count=2;
+  data.questions.forEach(q=>q.topic='API Design');
+  get('jsonInput').dispatchEvent({type:'paste',clipboardData:{getData:()=>JSON.stringify(data)}});
+  get('interviewNav').click();
+  assert(get('workspaceTitle').textContent.includes(data.candidate_name),'Candidate appears in navbar');
+  assert(get('poolLabel').textContent.includes('120 min session · 2 core + 4 reserve'),'Core and reserve counts');
+  assert(!get('readerNav').hidden,'Default live view keeps one question in view');
+  get('listMode').click();
+  get('questionPoolFilter').value='reserve';
+  get('questionPoolFilter').dispatchEvent({type:'change'});
+  const visible=get('questions').children.filter(card=>!card.hidden);
+  assert(visible.length===4&&visible.every(card=>card.querySelector('.reserve-tag')),'Reserve filter');
+  visible[0].querySelector('button').click();
+  assert(get('liveProgressRing').textContent==='17%'&&get('topicProgressLabel').textContent.includes('1 asked'),'Progress updated in dashboard');
+ });
+ check('Category pie and question pagination track asked questions',()=>{
+  const live=environment(),get=live.$,data=clone(live.app.sample);
+  data.questions[0].topic='Python';
+  data.questions[1].topic='Python';
+  get('jsonInput').dispatchEvent({type:'paste',clipboardData:{getData:()=>JSON.stringify(data)}});
+  get('interviewNav').click();
+  assert(get('categoryChartPanel').hidden,'Chart panel starts closed');
+  get('categoryChart').dispatchEvent({type:'pointerenter',pointerType:'mouse'});
+  assert(!get('categoryChartPanel').hidden,'Pie expands on hover');
+  get('categoryPieLegend').querySelectorAll('button').find(button=>button.dataset.category==='Python').click();
+  const pages=get('questionPages').children;
+  assert(pages.length===3&&get('prevQ').disabled,'Category pagination starts at first question');
+  get('questions').children[0].querySelector('button').click();
+  assert(pages[0].textContent==='1 ✓'&&pages[1].textContent==='2','Only asked pages are checked');
+  assert(get('tabs').querySelectorAll('button').find(button=>button.dataset.category==='Python').textContent.includes('1/3 asked'),'Pill shows category progress');
+  get('nextQ').click();
+  assert(pages[1].getAttribute('aria-current')==='step','Next advances within category');
+  get('prevQ').click();
+  assert(pages[0].getAttribute('aria-current')==='step','Previous returns to prior question');
+  pages[2].click();
+  assert(get('nextQ').disabled&&pages[2].getAttribute('aria-current')==='step','Direct jump to final question');
  });
  check('Live reading mode hides answers and preserves manual assessments',()=>{
   const live=environment(),get=live.$;
@@ -271,21 +333,54 @@ return {parse,parseCandidateBriefing,parseCompatibility,readPastedJSON,defaultPr
   assert(card.querySelector('select').value==='Correct'&&live.app.state.notes[0]==='Explained the trade-off','Question review lost on navigation');
   assert(text(get('sessionSummary')).includes('Correct 1'),'Manual assessment absent from session summary');
  });
- check('Timer starts by choice and clears with the session',()=>{
+ check('Live dashboard replaces timer controls with category progress',()=>{
   const live=environment(),get=live.$;
   get('sample').click();get('interviewNav').click();
-  assert(get('timerToggle').textContent==='Start timer'&&get('timerReset').disabled,'Timer started on import');
-  try{
-   get('timerToggle').click();
-   assert(get('timerToggle').textContent==='Pause timer'&&!get('timerReset').disabled,'Timer did not start');
-   get('timerToggle').click();
-   assert(get('timerToggle').textContent!=='Pause timer','Timer did not pause');
-   get('timerToggle').click();
-   get('reset').click();
-   assert(get('timerToggle').textContent==='Start timer'&&get('timerReset').disabled,'Session reset left timer active');
-  }finally{
-   get('timerReset').click();
-  }
+  assert(!get('timerToggle')&&!get('timerDisplay'),'Timer controls remain visible');
+  assert(get('tabs').parentElement.parentElement.classList.contains('live-dashboard'),'Categories are outside the compact dashboard');
+  const category=get('tabs').children[1],topic=category.dataset.category;
+  category.click();
+  const visible=get('questions').children.filter(question=>!question.hidden);
+  assert(visible.length===1&&visible[0].dataset.topic===topic,'Selected category does not lead directly to its first question');
+  visible[0].querySelector('button').click();
+  assert(category.textContent.includes('1/')&&category.textContent.includes('asked'),'Category pill did not update after asking a question');
+ });
+ check('Local session restores Builder, Live and shared verification state',()=>{
+  const values=new Map();
+  const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
+  const first=environment(undefined,()=>true,storage),get=first.$;
+  get('jd').value='Backend architecture';
+  get('jd').dispatchEvent({type:'input'});
+  const durationButton=get('duration').querySelectorAll('button').find(button=>button.dataset.value==='90');
+  get('duration').dispatchEvent({type:'click',target:durationButton});
+  get('sample').click();
+  get('workspaceTheme').click();
+  get('interviewNav').click();
+  const question=get('questions').children[0],note=question.querySelector('textarea');
+  note.value='Retain this answer';
+  note.dispatchEvent({type:'input'});
+  question.querySelector('button').click();
+  get('nextQ').click();
+  get('liveVerificationTab').click();
+  const claim=get('liveClaimReview').querySelector('.claim-card');
+  const review=claim.querySelector('select');
+  review.value='Clarified';
+  review.dispatchEvent({type:'change'});
+  const claimNote=claim.querySelector('textarea');
+  claimNote.value='Confirmed during the call';
+  claimNote.dispatchEvent({type:'input'});
+  assert(get('claimReview').querySelector('.claim-card').querySelector('textarea').value===claimNote.value,'Overview and Live share verification notes');
+  first.app.queueSessionSave();
+  first.app.saveLocalSession();
+  const second=environment(undefined,()=>true,storage),restored=second.$;
+  assert(second.document.body.dataset.view==='interview'&&!restored('liveVerification').hidden,'Returns to the active workspace and tab');
+  assert(second.app.state.interview.duration_minutes===90&&restored('jd').value==='Backend architecture','Builder inputs and duration restored');
+  assert(second.app.state.statuses[0]==='asked'&&restored('questions').children[0].querySelector('textarea').value==='Retain this answer','Status and answer restored');
+  assert(second.app.getVerificationReviews()[0].notes===claimNote.value,'Verification notes restored');
+  assert(restored('workspaceTheme').getAttribute('aria-label')==='Switch to light theme','Theme restored');
+  restored('reset').click();
+  const cleared=environment(undefined,()=>true,storage);
+  assert(!cleared.app.state.interview&&cleared.$('jd').value===''&&cleared.$('interviewNav').disabled,'New Interview clears saved data');
  });
  check('Unsupported speech fallback',()=>assert($('speakNotes').disabled&&$('speechStatus').textContent.includes('unsupported'),'Fallback'));
  const sessions=[];
